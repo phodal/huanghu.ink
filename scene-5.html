@@ -11,7 +11,7 @@ window.recital = ((old,now,oldEnd,end)=>{
   return dst[j-1]+f*(dst[j]-dst[j-1])
  }
  return {scene:t=>map(t,B,A),seek:t=>map(t,A,B),cues:now}
-})([0.7, 4.12, 7.83, 11.7],[1.38, 4.86, 9.57, 13.86],17.757375,20.776)
+})([0.7, 4.12, 7.83, 11.7],[1.1, 4.626, 8.708, 12.385],17.757375,18.083)
 // With a musical lead-in, an original cue at scene time zero must not appear early.
 document.addEventListener('DOMContentLoaded',()=>{
  const audio=document.querySelector('audio'),lyrics=document.querySelector('#lyrics')
@@ -98,7 +98,7 @@ dialog h2{font:32px DongpoInk,DongpoTitle,system-ui;margin:6px 0 8px}dialog smal
 <canvas aria-label="赠刘景文三维动画"></canvas><div id="grain"></div><div class="shade"></div>
 <header id="cover" aria-label="赠刘景文，宋，苏轼"><h1>赠刘景文</h1><div class="author">宋 · 苏轼<span class="seal">東坡</span></div></header>
 <div id="lyrics" aria-live="polite"></div>
-<audio data-light="assets/384f57db0fdcc5ddb865.mp3" data-original="assets/14eab3f19df8dff49081.mp3" preload="auto"></audio><script>{const a=document.querySelector("audio[data-light]");if(a)a.src=window.frameElement?.dataset.audioTier==="light"?a.dataset.light:a.dataset.original}</script>
+<audio data-light="assets/c1a4ae6192569b7cf420.mp3" data-original="assets/f7968017a93eb2072da7.mp3" preload="auto"></audio><script>{const a=document.querySelector("audio[data-light]");if(a)a.src=window.frameElement?.dataset.audioTier==="light"?a.dataset.light:a.dataset.original}</script>
 <footer>
 <input type="range" aria-label="吟诵进度" id="range" min="0" max="1" value="0" step=".01">
 <button id="play"><i><svg viewBox="0 0 24 24" fill="currentColor"><path class="orig" fill="currentColor" d="M8 5L19 12L8 19Z"/><path class="alt" stroke-width="3" d="M8 6V18M16 6V18"/></svg></i><span id="action">播放吟诵</span></button>

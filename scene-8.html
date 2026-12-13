@@ -11,7 +11,7 @@ window.recital = ((old,now,oldEnd,end)=>{
   return dst[j-1]+f*(dst[j]-dst[j-1])
  }
  return {scene:t=>map(t,B,A),seek:t=>map(t,A,B),cues:now}
-})([0, 2.82, 6.47, 9.55, 13.15, 16.31, 19.55, 22.71],[1.36, 5.105, 9.518, 14.004, 18.532, 22.147, 25.836, 29.772],28.897375,37.094)
+})([0, 2.82, 6.47, 9.55, 13.15, 16.31, 19.55, 22.71],[1.1, 5.741, 9.823, 14.203, 18.226, 21.706, 25.382, 29.256],28.897375,34.698)
 // With a musical lead-in, an original cue at scene time zero must not appear early.
 document.addEventListener('DOMContentLoaded',()=>{
  const audio=document.querySelector('audio'),lyrics=document.querySelector('#lyrics')
@@ -97,7 +97,7 @@ article button:nth-child(5){margin-top:15px}dialog button:hover{color:#ac4020}
 <canvas aria-label="六月二十日夜渡海三维动画"></canvas><div id="grain"></div><div class="shade"></div>
 <header id="cover" aria-label="六月二十日夜渡海，宋，苏轼"><div class="tune">六月二十日</div><h1>夜渡海</h1><div class="author">宋 · 苏轼<span class="seal">東坡</span></div></header>
 <div id="lyrics" aria-live="polite"></div>
-<audio data-light="assets/64d67e5121a47cc0adaf.mp3" data-original="assets/b03b4411ab84213ffb83.mp3" preload="auto"></audio><script>{const a=document.querySelector("audio[data-light]");if(a)a.src=window.frameElement?.dataset.audioTier==="light"?a.dataset.light:a.dataset.original}</script>
+<audio data-light="assets/0792bcd953f1dc8eec8f.mp3" data-original="assets/88be775baa88f32a9c0d.mp3" preload="auto"></audio><script>{const a=document.querySelector("audio[data-light]");if(a)a.src=window.frameElement?.dataset.audioTier==="light"?a.dataset.light:a.dataset.original}</script>
 <footer>
 <input type="range" aria-label="吟诵进度" id="range" min="0" max="29" value="0" step=".01">
 <button id="play" aria-label="播放吟诵"><i><svg viewBox="0 0 24 24" fill="currentColor"><path class="orig" fill="currentColor" d="M8 5L19 12L8 19Z"/><path class="alt" stroke-width="3" d="M8 6V18M16 6V18"/></svg></i><span id="action">播放吟诵</span></button>
