@@ -735,6 +735,10 @@ dialog.choosingFilm{width:min(94%,1080px);max-width:1080px}
 }
 @media(max-width:760px){.choosingFilm .filmTile:not(:last-child) b{font-size:min(22px,13cqw)}}
 @media(max-width:360px){.online .tools > button#poetry{margin-right:4px}}
+#extras .qualityChoice{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;padding:8px 10px;border-block:1px solid #94734838;font-size:15px}
+#extras .qualityChoice select{font:inherit;font-size:16px;color:#8d3424;border:1px solid #94734855;border-radius:6px;height:34px;background:#fffaf0;padding:0 5px}
+#extras .qualityChoice small{font-size:12px;color:#6d624f;grid-column:1/-1;white-space:nowrap}
+#extras .qualityChoice>span{display:block;white-space:nowrap}
 #extras{max-height:calc(100dvh - var(--top) - 8px);overflow:auto}
 .readerActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0;font:15px/1.5 system-ui, sans-serif;color:#70422e}
 .readerActions button,.phaseKeys button,.relationToggle{padding:6px 12px;min-height:38px;color:inherit;font:inherit;letter-spacing:.04em;border:1px solid #a47d4d59;border-radius:6px;background:#fffaf066}
@@ -990,7 +994,8 @@ const works=[
 ['被酒独行·其一','诗',1099,27,'但寻牛矢觅归路，家在牛栏西复西。','出自《被酒独行，遍至子云、威、徽、先觉四黎之舍三首》。儋州的竹藤小径上，半醉的苏轼认不清路，索性循着牛粪找回家去。','半醒半醉问诸黎，竹刺藤梢步步迷。|但寻牛矢觅归路，家在牛栏西复西。']
 ]
 
-const webEdition={"seals": "assets/8f84788ddf2080b71d02.png", "dictionary": "assets/f9d442fb5db7e2675f87.json", "portraits": "assets/c117eac0cc1e2c20ba09.webp", "more": "assets/510e148c61cea2c48623.webp", "verseStyle": "@font-face{font-family:DongpoTitle;src:url(assets/c953baf1fee869d2a1cc.woff2);font-display:swap;unicode-range:U+4E1C,U+4EA4,U+4ED5,U+5165,U+51FA,U+5317,U+5357,U+548C,U+56DB,U+5730,U+5761,U+5802,U+592A,U+5937,U+5B50,U+5BA6,U+5C11,U+5C45,U+5C71,U+5C81,U+5CAD,U+5DDD,U+5DDE,U+5E02,U+5E74,U+5F52,U+65B9,U+6708,U+671D,U+6B66,U+6C5F,U+6CB3,U+6D77,U+6E21,U+6E24,U+6E38,U+7531,U+76C6,U+7709,U+79E6,U+8282,U+8695,U+8700,U+884C,U+8C2A,U+8FD4,U+8FDC,U+9009,U+91CD,U+957F,U+9EC4}\n@font-face{font-family:DongpoTitle;src:url(assets/00a838ce1a8e052fd388.woff2);font-display:swap;unicode-range:U+5DBA,U+6771,U+6B72,U+6B78,U+7BC0,U+8836,U+8B2B,U+904A,U+9060,U+9078,U+9577,U+9EC3}\n@font-face{font-family:DongpoTitle;src:url(assets/5d3576689008e1eb4a86.woff2);font-display:swap;unicode-range:U+4E00,U+4E0A,U+4E0B,U+4E0E,U+4E1A,U+4E2A,U+4E2D,U+4E4B,U+4E50,U+4E59,U+4E86,U+4E8C,U+4E91,U+4EAC,U+4EBA,U+4ECB,U+4ECE,U+4F50,U+4FEE,U+500B,U+510B,U+5149,U+5167,U+5168,U+516B,U+516D,U+5171,U+5173,U+5176,U+5185,U+51E0,U+51E4,U+5206,U+5207,U+5218,U+521D,U+5225,U+522B,U+5230,U+524D,U+5289,U+529F,U+5341,U+5343,U+536F,U+53C2,U+53C3,U+53D6,U+53E4,U+53F6,U+53F8,U+540C,U+540E,U+542C,U+5510,U+554F,U+56DE,U+56FE,U+5716,U+57CE,U+58C1,U+58F0,U+591C,U+5922,U+5934,U+5973,U+5974,U+59CB,U+59DC,U+5A07,U+5B0C,U+5B57,U+5B89,U+5B8B,U+5B9A,U+5BA4,U+5BB6,U+5BB9,U+5BC6,U+5BE5,U+5BFC,U+5C0E,U+5C4F,U+5C55,U+5E38,U+5E55,U+5E73,U+5E7E,U+5E90,U+5EA6,U+5EC9,U+5EEC,U+5F00,U+5F17,U+5F20,U+5F35,U+5F55,U+5F71,U+5F84,U+5F8C,U+5F90,U+5F91,U+5F9E,U+5FC3,U+5FC6,U+5FF5,U+6000,U+600E,U+60E0,U+61B6,U+61F7,U+6210,U+6211,U+6253,U+626C,U+62E9,U+6362,U+63DA,U+63DB,U+64AD,U+64C7,U+6536,U+653E,U+6587,U+65B0,U+65C1,U+65E5,U+65E7,U+65F6,U+660E,U+6620,U+6625,U+662F,U+6642,U+666F,U+6670,U+6674,U+6709,U+672A,U+676D,U+6797,U+6837,U+68A6,U+696D,U+6A02,U+6A23,U+6A58,U+6A59,U+6B27,U+6B4C,U+6B50,U+6B63,U+6B65,U+6BB5,U+6C0F,U+6C34,U+6C5D,U+6C60,U+6C74,U+6CE2,U+6CE5,U+6D35,U+6D41,U+6D88,U+6E05,U+6E11,U+6E56,U+6F2B,U+6FA0,U+722A,U+7247,U+7248,U+7269,U+72EC,U+7368,U+738B,U+751F,U+7535,U+7537,U+753B,U+756B,U+767B,U+767D,U+7684,U+7686,U+76EE,U+770B,U+77F3,U+79CB,U+7A0B,U+7A3F,U+7A7F,U+7AD9,U+7AE0,U+7AF9,U+7B2C,U+7D39,U+7D55,U+7DA0,U+7ECD,U+7EDD,U+7EFF,U+7FD4,U+8072,U+807D,U+80FD,U+8207,U+820A,U+82CF,U+83AB,U+8449,U+85CF,U+85E4,U+8607,U+8654,U+88AB,U+88E1,U+8944,U+897F,U+89C0,U+89C2,U+8A18,U+8A5E,U+8A69,U+8AAA,U+8ABF,U+8B1B,U+8BB0,U+8BB2,U+8BCD,U+8BD7,U+8BF4,U+8C03,U+8CE6,U+8D08,U+8D4B,U+8D60,U+8D64,U+8D76,U+8D95,U+8DE1,U+8EFE,U+8F09,U+8F4D,U+8F7C,U+8F7D,U+8F99,U+8FC7,U+8FC8,U+8FDB,U+8FF9,U+901F,U+9032,U+904E,U+9081,U+90D1,U+90FD,U+912D,U+914D,U+9152,U+91CC,U+91D1,U+9304,U+9589,U+958B,U+958F,U+95CA,U+95DC,U+95ED,U+95EE,U+95F0,U+9614,U+9633,U+9636,U+9648,U+9673,U+9675,U+967D,U+968E,U+96C6,U+96E8,U+96EA,U+96F2,U+96F7,U+96FB,U+982D,U+984C,U+988D,U+9898,U+98A8,U+98CE,U+98F2,U+996E,U+9996,U+99AC,U+9A6C,U+9CF3,U+9D3B,U+9E3F}\n\n.online .brand h1,.verseInk,.signature p,.question p:first-child,.question p:last-child{font-family:DongpoInk,DongpoTitle,Song,serif;font-weight:400;font-synthesis:none}\n#detail h2,#mini strong,.sheet h3,#jIndex h2,#jCard h2,#jEnd h2,#rail button b,#cinBar strong,.terrain,.water,.river{font-family:DongpoTitle,Song,serif;font-synthesis:none;font-weight:400}\n#jCast b,#jList .jBio summary b,.sheet .person h3{font-family:Song,'Songti SC',serif;font-weight:600}\n#detail .stageFilm b{font-family:DongpoInk,DongpoTitle,Song,serif;font-weight:400;font-synthesis:none}\n#cover .seal{background:transparent url(\"assets/8f84788ddf2080b71d02.png\") left top/200% 100% no-repeat;width:1.32em;height:2.35em;box-sizing:border-box;color:transparent;text-shadow:none;box-shadow:none;border:none;border-radius:0;padding:0}\n#jNext,.jPoemTitle,#jList .jNote blockquote+small,.series .poemLink,#journey.poetry #jNow{font-family:DongpoTitle,Song,serif;font-weight:400;font-synthesis:none}\n#journey #jEnd p{font-family:DongpoInk,DongpoBrush,Song,serif;font-synthesis:none}\n@font-face{font-family:DongpoInk;src:url(\"assets/cae17f3a13ebf62964de.woff2\") format(\"woff2\");font-display:swap}\n@font-face{font-family:DongpoBrush;src:url(\"assets/49bb36eb65e195baa64e.woff2\") format(\"woff2\");font-display:swap}\n#cover h1,#cover .tune,#lyrics,#lyrics span,#text button,dialog:has(#text) h2,\n.sheet .verse,.sheet:has(.verse) #headline,.filmTile b,.mediaList button span,\n#journey.poetry #jList .jPassage button,#journey.poetry #jIndex h2,\n#journey .jNote blockquote,#journey .jFallback,#jList .jWork{\n font-family:DongpoInk,DongpoBrush,Song,serif;font-weight:400;font-synthesis:none\n}\n", "geography": "assets/18eef6b663c7ac0f6bf2.js", "paths": "assets/1830bbcc871f5eb0e2c5.json", "shade": "assets/da1010395ecd3520a206.webp", "compactShade": "assets/e287d6051a118b247ad4.webp", "cover": "assets/e3e98c83d40be480f305.webp", "elevation": "assets/b323ba10aa94a1e001f7.webp", "terrain": "assets/8c85c029e595f67b1be5.js", "heights": "assets/bb1cf3b981fedbac721d.bin", "movie": "assets/a4ed17e0f56005728d7d.js", "m": "assets/44a6b9616dcb249c98ff.mp3", "f": "assets/67968b7441c3f41219ae.mp3", "river": "assets/ebe0d64a32f755876c63.webp", "poster": "assets/6d489a9aceeac8794dc4.webp"};
+const originalAudio={"assets/7661be293207239868fd.mp3":"assets/86007a7d37803956ead6.mp3","assets/11ed0c4c97956af93ee1.mp3":"assets/613dfdc23bf38b43d78c.mp3","assets/912939d44cc9c4276e89.mp3":"assets/baba094ead302dfc13ee.mp3","assets/af397d2cbb61387358bf.mp3":"assets/a1dbff33d76527b5e998.mp3","assets/384f57db0fdcc5ddb865.mp3":"assets/14eab3f19df8dff49081.mp3","assets/288f0850bc8c5722043d.mp3":"assets/6a57b95efe30bccf7391.mp3","assets/0a8f4c1441d2a436ac93.mp3":"assets/37ca8977c652c5c6d634.mp3","assets/64d67e5121a47cc0adaf.mp3":"assets/b03b4411ab84213ffb83.mp3","assets/44a6b9616dcb249c98ff.mp3":"assets/80119671364807bbbd1d.mp3","assets/67968b7441c3f41219ae.mp3":"assets/b1ff409980e6a6c5c84b.mp3","assets/4b82c98b07be7e7dff2b.mp3":"assets/2a029e12e2811f015cb4.mp3","assets/bd24b9d25ea9320d34a7.mp3":"assets/c21ceb1f95529da7c50e.mp3","assets/d01a168f5e39d3e1753b.mp3":"assets/f93597e4dea023312f06.mp3","assets/6a5b0dafcf12dc48a82c.mp3":"assets/e034b060a5d6cf2c076d.mp3","assets/d265e70fa6f2d9b7e47c.mp3":"assets/9ffcb6112d210c31631d.mp3","assets/c572e9e6f243e508f3f1.mp3":"assets/13509b2f5cdd8dd2b36a.mp3","assets/4c72a06af596ecb0b270.mp3":"assets/0f93199d2ea8a7b892d6.mp3","assets/1f375a17dfd62f31bd57.mp3":"assets/694d1dc17d2fd0466a18.mp3","assets/76047ab9e9aac6ec7718.mp3":"assets/95422d1ef3223d6b5106.mp3","assets/745c4c54295d370b52d0.mp3":"assets/28454cd830467a4d11dc.mp3","assets/fca3b7e825e61552fa76.mp3":"assets/c74ee54859a7aeca4d36.mp3","assets/2734683293d29ca4dd89.mp3":"assets/8792da0253c082fb6499.mp3","assets/f24ea51427abe404a8b9.mp3":"assets/34145ce74f1c23ed2f10.mp3","assets/c937bda6414e52e3ede1.mp3":"assets/9af4278088f79503e736.mp3","assets/34e00a8c60b8cb61b676.mp3":"assets/7a325f077e5c2bcd98d2.mp3","assets/224bdb60e2495732a460.mp3":"assets/385084f327599199d5a2.mp3","assets/b1678f2011c4e14152dd.mp3":"assets/68b1ce8063b2af10ac37.mp3","assets/065b87e2f23ad7bde704.mp3":"assets/520f77b73d1d1b448028.mp3","assets/6e410f58deea2c1c945c.mp3":"assets/7dec5e3fc0e9fd6ada45.mp3","assets/89a67a90014df98686f1.mp3":"assets/d8ef3ef580dc639ba7d2.mp3","assets/0bc8f0a3b09c3ee2f7a8.mp3":"assets/6eee08ceee14d91a2ba0.mp3","assets/6a477eeccad99869c0e5.mp3":"assets/b39fcd3c77570b612981.mp3","assets/b79a7292211261bf4040.mp3":"assets/c2b401bc3d7734043205.mp3","assets/0dca0daa1620afadda63.mp3":"assets/60d422796e8ec2e72e6d.mp3","assets/3c63e5a8929c695a8953.mp3":"assets/a1e32973f53b38ae075a.mp3","assets/6b73141d226d41593769.mp3":"assets/c76b6ca24f01912485d8.mp3","assets/dc1bdd7aa83acc0a86a8.mp3":"assets/c426be6d56314da34cbe.mp3","assets/4824d6a1ceccb1e6eaaa.mp3":"assets/867375d9dfbc7de4f1eb.mp3","assets/9a7890fd98d239052490.mp3":"assets/dc208860063553b93705.mp3","assets/40768c951c2108d85737.mp3":"assets/8dcd7cbdefd2fe0d274d.mp3","assets/3494a9281eb61fa76ded.mp3":"assets/7673f48513cb4cf17712.mp3","assets/cd987679514a4264e5c9.mp3":"assets/02293aead74e6d90027a.mp3","assets/e9ef3e0c90e31583d15e.mp3":"assets/2a513dab6267114b0edd.mp3","assets/5d5fd1e9f949936e89ab.mp3":"assets/c29a1fa390ed30936dbe.mp3","assets/a43b5bede3339e3b4e0e.mp3":"assets/f0fad59e80d98f7ff423.mp3","assets/411bf1523a0887529896.mp3":"assets/3d4f5063871cc04fcce4.mp3","assets/81742a983539fb7ec83b.mp3":"assets/6a9956cd861940d95f7e.mp3","assets/aafab74ec3719f3d2cdf.mp3":"assets/f45e964b1307684f746f.mp3","assets/6529eb344502e5562c7a.mp3":"assets/2195ad68bd1b57971d7c.mp3","assets/ccf5348156ceeba32aa2.mp3":"assets/fea53ce8b1f8b0bc43ca.mp3","assets/d4c8aabf6147bdb32a12.mp3":"assets/f02d2dce04649bee4e81.mp3","assets/906b2503477713e0e420.mp3":"assets/a221961a9d262ef466f8.mp3","assets/00000699cda85b6f1c58.mp3":"assets/5fd1d9a7ce467f90771e.mp3","assets/7dde50b792aaa6391c0c.mp3":"assets/cae7f09d42296e334564.mp3","assets/017b00e3af9c8f8dbfeb.mp3":"assets/6a2c9795639ce52f7863.mp3","assets/dfc2c8f9f4aefe6ac96b.mp3":"assets/2488eeca03463e3d441b.mp3","assets/e3739b7bd82e1b31efdd.mp3":"assets/c2d3288dd534884ea885.mp3","assets/990659c7192ac4f47331.mp3":"assets/a0cbf6ee642461cb4b23.mp3","assets/afa23884db9eed2dd6cc.mp3":"assets/4f70df09a83dfb1cd4df.mp3","assets/ac4ed9c1d339b78ec116.mp3":"assets/f553cb3ae6e7bcac418d.mp3","assets/0fe35e77731390976b95.mp3":"assets/07cd2a2205a31bccb601.mp3","assets/2c8ae8878010ac19b6fe.mp3":"assets/81a336bbe09826616e8c.mp3","assets/b8805a37c6bb3efc36c3.mp3":"assets/bdf8fbd2f7318b17c7bd.mp3","assets/d97609ff3fd5e10dc1a1.mp3":"assets/7200786b5a0c604c4b0e.mp3","assets/b80f49068db88bdaad1b.mp3":"assets/687586aef9ab101c9278.mp3","assets/f9939401053579e939b4.mp3":"assets/169759e423ce4ac3f3cc.mp3","assets/ff72bb987e47977032eb.mp3":"assets/168a9f68bcf3125af7ca.mp3","assets/ebc3e94e603ed339a0e1.mp3":"assets/16c7e85b4f7ca7c32cf2.mp3","assets/b447eb0e5c83d07a4633.mp3":"assets/905b20a4a5f492ff0cea.mp3","assets/02ef2f9200063cdd51ff.mp3":"assets/07b01698e6aba2ac4716.mp3","assets/52c8315da625bd25a7b1.mp3":"assets/7d5af8eaf3663d66bb46.mp3","assets/94c6de6fb0a0b8bfacf0.mp3":"assets/20690dc294ecd5630106.mp3"};
+const webEdition={"seals": "assets/8f84788ddf2080b71d02.png", "dictionary": "assets/f9d442fb5db7e2675f87.json", "portraits": "assets/c117eac0cc1e2c20ba09.webp", "more": "assets/510e148c61cea2c48623.webp", "verseStyle": "@font-face{font-family:DongpoTitle;src:url(assets/c953baf1fee869d2a1cc.woff2);font-display:swap;unicode-range:U+4E1C,U+4EA4,U+4ED5,U+5165,U+51FA,U+5317,U+5357,U+548C,U+56DB,U+5730,U+5761,U+5802,U+592A,U+5937,U+5B50,U+5BA6,U+5C11,U+5C45,U+5C71,U+5C81,U+5CAD,U+5DDD,U+5DDE,U+5E02,U+5E74,U+5F52,U+65B9,U+6708,U+671D,U+6B66,U+6C5F,U+6CB3,U+6D77,U+6E21,U+6E24,U+6E38,U+7531,U+76C6,U+7709,U+79E6,U+8282,U+8695,U+8700,U+884C,U+8C2A,U+8FD4,U+8FDC,U+9009,U+91CD,U+957F,U+9EC4}\n@font-face{font-family:DongpoTitle;src:url(assets/00a838ce1a8e052fd388.woff2);font-display:swap;unicode-range:U+5DBA,U+6771,U+6B72,U+6B78,U+7BC0,U+8836,U+8B2B,U+904A,U+9060,U+9078,U+9577,U+9EC3}\n@font-face{font-family:DongpoTitle;src:url(assets/5d3576689008e1eb4a86.woff2);font-display:swap;unicode-range:U+4E00,U+4E0A,U+4E0B,U+4E0E,U+4E1A,U+4E2A,U+4E2D,U+4E4B,U+4E50,U+4E59,U+4E86,U+4E8C,U+4E91,U+4EAC,U+4EBA,U+4ECB,U+4ECE,U+4F50,U+4FEE,U+500B,U+510B,U+5149,U+5167,U+5168,U+516B,U+516D,U+5171,U+5173,U+5176,U+5185,U+51E0,U+51E4,U+5206,U+5207,U+5218,U+521D,U+5225,U+522B,U+5230,U+524D,U+5289,U+529F,U+5341,U+5343,U+536F,U+53C2,U+53C3,U+53D6,U+53E4,U+53F6,U+53F8,U+540C,U+540E,U+542C,U+5510,U+554F,U+56DE,U+56FE,U+5716,U+57CE,U+58C1,U+58F0,U+591C,U+5922,U+5934,U+5973,U+5974,U+59CB,U+59DC,U+5A07,U+5B0C,U+5B57,U+5B89,U+5B8B,U+5B9A,U+5BA4,U+5BB6,U+5BB9,U+5BC6,U+5BE5,U+5BFC,U+5C0E,U+5C4F,U+5C55,U+5E38,U+5E55,U+5E73,U+5E7E,U+5E90,U+5EA6,U+5EC9,U+5EEC,U+5F00,U+5F17,U+5F20,U+5F35,U+5F55,U+5F71,U+5F84,U+5F8C,U+5F90,U+5F91,U+5F9E,U+5FC3,U+5FC6,U+5FF5,U+6000,U+600E,U+60E0,U+61B6,U+61F7,U+6210,U+6211,U+6253,U+626C,U+62E9,U+6362,U+63DA,U+63DB,U+64AD,U+64C7,U+6536,U+653E,U+6587,U+65B0,U+65C1,U+65E5,U+65E7,U+65F6,U+660E,U+6620,U+6625,U+662F,U+6642,U+666F,U+6670,U+6674,U+6709,U+672A,U+676D,U+6797,U+6837,U+68A6,U+696D,U+6A02,U+6A23,U+6A58,U+6A59,U+6B27,U+6B4C,U+6B50,U+6B63,U+6B65,U+6BB5,U+6C0F,U+6C34,U+6C5D,U+6C60,U+6C74,U+6CE2,U+6CE5,U+6D35,U+6D41,U+6D88,U+6E05,U+6E11,U+6E56,U+6F2B,U+6FA0,U+722A,U+7247,U+7248,U+7269,U+72EC,U+7368,U+738B,U+751F,U+7535,U+7537,U+753B,U+756B,U+767B,U+767D,U+7684,U+7686,U+76EE,U+770B,U+77F3,U+79CB,U+7A0B,U+7A3F,U+7A7F,U+7AD9,U+7AE0,U+7AF9,U+7B2C,U+7D39,U+7D55,U+7DA0,U+7ECD,U+7EDD,U+7EFF,U+7FD4,U+8072,U+807D,U+80FD,U+8207,U+820A,U+82CF,U+83AB,U+8449,U+85CF,U+85E4,U+8607,U+8654,U+88AB,U+88E1,U+8944,U+897F,U+89C0,U+89C2,U+8A18,U+8A5E,U+8A69,U+8AAA,U+8ABF,U+8B1B,U+8BB0,U+8BB2,U+8BCD,U+8BD7,U+8BF4,U+8C03,U+8CE6,U+8D08,U+8D4B,U+8D60,U+8D64,U+8D76,U+8D95,U+8DE1,U+8EFE,U+8F09,U+8F4D,U+8F7C,U+8F7D,U+8F99,U+8FC7,U+8FC8,U+8FDB,U+8FF9,U+901F,U+9032,U+904E,U+9081,U+90D1,U+90FD,U+912D,U+914D,U+9152,U+91CC,U+91D1,U+9304,U+9589,U+958B,U+958F,U+95CA,U+95DC,U+95ED,U+95EE,U+95F0,U+9614,U+9633,U+9636,U+9648,U+9673,U+9675,U+967D,U+968E,U+96C6,U+96E8,U+96EA,U+96F2,U+96F7,U+96FB,U+982D,U+984C,U+988D,U+9898,U+98A8,U+98CE,U+98F2,U+996E,U+9996,U+99AC,U+9A6C,U+9CF3,U+9D3B,U+9E3F}\n\n.online .brand h1,.verseInk,.signature p,.question p:first-child,.question p:last-child{font-family:DongpoInk,DongpoTitle,Song,serif;font-weight:400;font-synthesis:none}\n#detail h2,#mini strong,.sheet h3,#jIndex h2,#jCard h2,#jEnd h2,#rail button b,#cinBar strong,.terrain,.water,.river{font-family:DongpoTitle,Song,serif;font-synthesis:none;font-weight:400}\n#jCast b,#jList .jBio summary b,.sheet .person h3{font-family:Song,'Songti SC',serif;font-weight:600}\n#detail .stageFilm b{font-family:DongpoInk,DongpoTitle,Song,serif;font-weight:400;font-synthesis:none}\n#cover .seal{background:transparent url(\"assets/8f84788ddf2080b71d02.png\") left top/200% 100% no-repeat;width:1.32em;height:2.35em;box-sizing:border-box;color:transparent;text-shadow:none;box-shadow:none;border:none;border-radius:0;padding:0}\n#jNext,.jPoemTitle,#jList .jNote blockquote+small,.series .poemLink,#journey.poetry #jNow{font-family:DongpoTitle,Song,serif;font-weight:400;font-synthesis:none}\n#journey #jEnd p{font-family:DongpoInk,DongpoBrush,Song,serif;font-synthesis:none}\n@font-face{font-family:DongpoInk;src:url(\"assets/cae17f3a13ebf62964de.woff2\") format(\"woff2\");font-display:swap}\n@font-face{font-family:DongpoBrush;src:url(\"assets/49bb36eb65e195baa64e.woff2\") format(\"woff2\");font-display:swap}\n#cover h1,#cover .tune,#lyrics,#lyrics span,#text button,dialog:has(#text) h2,\n.sheet .verse,.sheet:has(.verse) #headline,.filmTile b,.mediaList button span,\n#journey.poetry #jList .jPassage button,#journey.poetry #jIndex h2,\n#journey .jNote blockquote,#journey .jFallback,#jList .jWork{\n font-family:DongpoInk,DongpoBrush,Song,serif;font-weight:400;font-synthesis:none\n}\n", "geography": "assets/18eef6b663c7ac0f6bf2.js", "paths": "assets/1830bbcc871f5eb0e2c5.json", "shade": "assets/da1010395ecd3520a206.webp", "compactShade": "assets/e287d6051a118b247ad4.webp", "cover": "assets/e3e98c83d40be480f305.webp", "elevation": "assets/b323ba10aa94a1e001f7.webp", "terrain": "assets/8c85c029e595f67b1be5.js", "heights": "assets/bb1cf3b981fedbac721d.bin", "movie": "assets/8f6c93d873af8a1a9b23.js", "m": "assets/44a6b9616dcb249c98ff.mp3", "f": "assets/67968b7441c3f41219ae.mp3", "river": "assets/ebe0d64a32f755876c63.webp", "poster": "assets/6d489a9aceeac8794dc4.webp"};
 // Only loaded in the static web edition.
 function scenePage(f){
  if(f.page)return Promise.resolve(f.page)
@@ -1116,13 +1121,13 @@ function setupOnline(){
  picker.setAttribute('aria-label','看动画 · 八幕诗画与诗文朗读')
  tools.insertBefore(picker,$('#tour'))
  tools.append(more,menu)
- menu.append($('#music'),$('#about'),$('#full'),$('#cinLaunch'))
+ menu.append($('#music'),qualityControl(),$('#about'),$('#full'),$('#cinLaunch'))
  $('#full').append('全屏')
  $('#cinLaunch').lastChild.textContent='电影放映'
  $('#cinLaunch').onclick=loadCinema
  const setMenu=open=>{menu.hidden=!open;more.setAttribute('aria-expanded',String(open))}
  more.onclick=()=>setMenu(menu.hidden)
- document.addEventListener('click',e=>{if(!more.contains(e.target))setMenu(false)})
+ document.addEventListener('click',e=>{if(!more.contains(e.target)&&!e.target.closest('.qualityChoice'))setMenu(false)})
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);more.focus()}})
  tools.addEventListener('focusout',e=>{if(!tools.contains(e.relatedTarget))setMenu(false)})
  // The sheet handle and the map both dismiss an expanded phone story.
@@ -1179,7 +1184,9 @@ function onlineFilm(frame,f){
   for(const event of ['play','waiting','canplay','playing','pause','ended','error'])a.addEventListener(event,update)
   update()
  }
- frame.style.background='center / cover url('+(f.thumb||f.poster)+')'
+ const tier=audioTier()
+ frame.dataset.audioTier=tier
+ frame.style.background='center / cover url('+(tier==='original'?f.poster:f.thumb||f.poster)+')'
  if(!canDraw()){
   // Reuse the same full narration even if the browser cannot create a WebGL context.
   const lines=works[f.work][6].replaceAll('|','').match(/[^，。？！；]+[，。？！；]?/g)
@@ -1195,7 +1202,7 @@ function onlineFilm(frame,f){
    a.play().catch(()=>{})
   }
   frame.srcdoc=`<!doctype html><html lang="zh"><style>${webEdition.verseStyle}h2{font-family:DongpoInk,DongpoBrush,serif;font-weight:400}body{display:grid;place-items:center;min-height:100dvh;margin:0;color:white;background:#15202065;font:18px serif}
-  h2{text-shadow:0 1px 6px #111}audio{position:fixed;bottom:8%;max-width:90vw}</style><body><h2>${f.title}</h2><audio controls src="${f.sound}"></audio></body></html>`
+  h2{text-shadow:0 1px 6px #111}audio{position:fixed;bottom:8%;max-width:90vw}</style><body><h2>${f.title}</h2><audio controls src="${audioSource(f.sound,tier)}"></audio></body></html>`
   return
  }
  let started=false
@@ -1483,8 +1490,8 @@ function audioQueue(){
   }
   if(!safe)return
   cancel()
-  const entry=next={url,controller:new AbortController()}
-  fetch(url,{priority:'low',signal:entry.controller.signal}).then(r=>{
+  const entry=next={url,source:audioSource(url),controller:new AbortController()}
+  fetch(entry.source,{priority:'low',signal:entry.controller.signal}).then(r=>{
    if(r.status!==200)throw Error('Incomplete audio')
    return r.blob()
   }).then(blob=>{if(next===entry&&blob.size)entry.blob=blob}).catch(()=>{})
@@ -1493,9 +1500,50 @@ function audioQueue(){
   release()
   if(next?.url===url&&next.blob)playingURL=URL.createObjectURL(next.blob)
   cancel()
-  return playingURL||url
+  return playingURL||audioSource(url)
  }
  return {warm,take,cancel,clear(){cancel();release()}}
+}
+
+// The selected tier is fixed for the lifetime of each recording. On browsers
+// without Network Information, use completed same-origin transfers only.
+const qualityKey='dongpo.audioQuality.1'
+let qualityMode='auto'
+try{
+ const saved=localStorage.getItem(qualityKey)
+ if(['original','light'].includes(saved))qualityMode=saved
+}catch{}
+function audioTier(){
+ if(qualityMode!=='auto')return qualityMode
+ const c=navigator.connection
+ if(c?.saveData||/2g|3g/.test(c?.effectiveType)||c?.rtt>=300)return 'light'
+ if(c?.downlink>0)return c.downlink>=4?'original':'light'
+ const sample=[...performance.getEntriesByType('navigation'),...performance.getEntriesByType('resource')]
+  .reverse().find(e=>e.transferSize>=45000&&e.responseEnd>e.responseStart)
+ return sample&&sample.transferSize*8/(sample.responseEnd-sample.responseStart)>=4000?'original':'light'
+}
+function audioSource(url,tier=audioTier()){
+ return tier==='original'?(originalAudio[url]||url):url
+}
+function qualityControl(){
+ const label=document.createElement('label')
+ label.className='qualityChoice'
+ label.innerHTML='<span>音质</span><select aria-label="音质"><option value="auto">自动</option><option value="original">原音</option><option value="light">省流量</option></select><small></small>'
+ const select=label.querySelector('select')
+ select.value=qualityMode
+ function describe(){
+  const tier=audioTier()==='original'?'原音':'省流量'
+  label.querySelector('small').textContent=(qualityMode==='auto'?'当前选用'+tier+' · ':'')+'下段生效'
+ }
+ select.onchange=()=>{
+  qualityMode=select.value
+  stationAudio.cancel()
+  try{localStorage.setItem(qualityKey,qualityMode)}catch{}
+  describe()
+ }
+ $('#moreMenu').addEventListener('click',describe)
+ describe()
+ return label
 }
 
 // Stable public identifiers refer to the editorial data, never translated DOM strings.
