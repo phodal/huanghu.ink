@@ -617,6 +617,19 @@ body:not(.focused) #lines:not(.preview) g.here .way{stroke-width:2.8}
  .online #tour:has(small) :is(span,small){grid-column:2}
 }
 #prologue .mountains{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#f6e9c9}
+#map #earth{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#map.natural #base{visibility:hidden}
+#map.natural .water{fill:#214e68;opacity:.94}
+#map.natural .river{stroke:#eaf4ed;stroke-width:2px;paint-order:stroke;fill:#275673}
+#map.natural .way{opacity:.94;stroke-width:2}
+#map.natural .way.on{stroke-width:3.2}
+#toggleEarth{font:600 14px Georgia,serif;color:#244f48}
+#toggleEarth[hidden]{display:none}
+#map.natural .trace{stroke-width:3.7;opacity:.51;stroke:#fff6dc}
+#map.natural .tip{stroke:#fff5da;stroke-width:1.6;paint-order:stroke;opacity:1}
+#map.natural .point text{stroke-width:4.5px}
+#map.natural .terrain{opacity:.87;stroke-width:3px}
+@media(max-height:440px){#zoom #toggleEarth{height:30px}#zoom button{height:32px}}
 
 #detail .cityscape{--city0:url(assets/a66ffffb55c9dc48201d.webp)}
 </style></head><body>
@@ -797,7 +810,7 @@ const works=[
 ['被酒独行·其一','诗',1099,27,'但寻牛矢觅归路，家在牛栏西复西。','出自《被酒独行，遍至子云、威、徽、先觉四黎之舍三首》。儋州的竹藤小径上，半醉的苏轼认不清路，索性循着牛粪找回家去。','半醒半醉问诸黎，竹刺藤梢步步迷。|但寻牛矢觅归路，家在牛栏西复西。']
 ]
 
-const webEdition={"terrain": "assets/61d5ae58957c25e8ef58.js", "heights": "assets/bb1cf3b981fedbac721d.bin", "movie": "assets/3c2aa7a1815d28bcc0cf.js", "m": "assets/80119671364807bbbd1d.mp3", "f": "assets/b1ff409980e6a6c5c84b.mp3", "river": "assets/ebe0d64a32f755876c63.webp", "poster": "assets/6d489a9aceeac8794dc4.webp"};
+const webEdition={"geography": "assets/845d4d3603c51a3b5644.js", "cover": "assets/e3e98c83d40be480f305.webp", "elevation": "assets/b323ba10aa94a1e001f7.webp", "terrain": "assets/61d5ae58957c25e8ef58.js", "heights": "assets/bb1cf3b981fedbac721d.bin", "movie": "assets/3c2aa7a1815d28bcc0cf.js", "m": "assets/80119671364807bbbd1d.mp3", "f": "assets/b1ff409980e6a6c5c84b.mp3", "river": "assets/ebe0d64a32f755876c63.webp", "poster": "assets/6d489a9aceeac8794dc4.webp"};
 // Only loaded in the static web edition.
 function scenePage(f){
  if(f.page)return Promise.resolve(f.page)
@@ -835,6 +848,7 @@ function loadCinema(){
  document.head.append(script)
 }
 function setupOnline(){
+ setupGeography()
  const menu=$('#extras'),more=$('#moreMenu'),tools=$('.tools')
  $('.brand small').textContent='苏轼行迹图　1037 — 1101'
  $('#poetry .mobileLabel').textContent='诗画'
@@ -1018,7 +1032,55 @@ function prepareMountains(){
  return mountainAssets
 }
 
-const source=`<h3 id="headline">地图说明</h3><p class="bodytext">八种路线颜色对应底部的八个人生阶段。点选阶段或地图上的路线，可聚焦这一段行迹，按年份点选各站。标为“上站”的地点承接上一阶段，跨阶段的行程归入抵达时的阶段。点“全部行迹”可返回总览。<br><br>连线示意相邻两站的先后，并不还原实际道路。箭头指向下一站，实线标出当前一程。再点同一地名可切换到访年份。拖动平移，滚轮或双指缩放。按左右方向键逐站查看。<br><br>点“跟随东坡”从眉山出发，或在任一站点“从此看”。全程漫游中，点右上角可选章节，点“讲稿”或“原文”逐句跳听，点“地图”回到当前站。各站详情中，“诗画”可单独欣赏本幕代表作。点“诗文”可翻看八幕，播放时可按原文逐句跳转。眉山一幕选用苏轼在凤翔追忆童年所写的《和子由蚕市》末六句。八幕均为 Three.js 写意动画，场景随原诗朗诵展开。<br><br>全程由第三人称旁白讲述苏轼的经历，内容依据年谱改写。地图底部连听旁白时，每站之间停留两秒。点播讲述和诗文时，可在进度条右侧调整语速。生平旁白可选男声或女声，选定后全程沿用。诗文按创作年份，分别以青年、中年、晚年苏轼的艺术音色朗读。旁白和朗诵音色由 MiniMax Voice Design 设计，使用 speech-2.8-hd 合成。诗文页的《前赤壁赋》配有 《念奴娇》实时江景动画。八幕行迹配乐由本机 MiniMax Music 3 生成，使用 PocketAiHub 的 MLX 移植版，另配风声、水声与琴音。点“配乐”可单独关闭行迹配乐。八幕诗画使用分龄朗诵，配合各幕音乐。<br><br>本图选取苏轼一生的 31 段经历，涉及 22 个地点。以公历年份为纲，文中未注明的古代月日沿用旧历。眉山出生年按公历计为 1037 年。诗文采用通行版本，部分字句有异文，词作略去小序。</p>
+// Keep the SVG interactive through the first paint and if the GPU is unavailable.
+let earth=null,earthEnabled=false,earthRise=1
+function setupGeography(){
+ const button=document.createElement('button')
+ button.id='toggleEarth'
+ button.hidden=true
+ $('#zoom').prepend(button)
+ function enable(on){
+  earthEnabled=on
+  earth.canvas.hidden=!on
+  map.classList.toggle('natural',on)
+  button.textContent=on?'2D':'3D'
+  button.title=on?'切换到纸地图':'切换到立体地形'
+  button.setAttribute('aria-label',button.title)
+  draw()
+ }
+ async function start(){
+  if(!canDraw())return
+  let saved
+  try{saved=localStorage.getItem('atlas-terrain')}catch{}
+  async function load(){
+   const module=await import('./'+webEdition.geography)
+   earth=await module.reliefMap($('#base'),webEdition.cover,webEdition.elevation)
+   $('#grain').before(earth.canvas)
+   earth.canvas.addEventListener('webglcontextlost',()=>{
+    earthEnabled=false;button.hidden=true;earth.canvas.remove();map.classList.remove('natural');draw()
+   })
+  }
+  button.textContent='3D'
+  button.title='切换到立体地形'
+  button.onclick=async()=>{
+   if(button.disabled)return
+   try{
+    button.disabled=true
+    if(!earth)await load()
+    enable(!earthEnabled)
+    try{localStorage.setItem('atlas-terrain',earthEnabled?'on':'off')}catch{}
+   }catch{button.hidden=true}finally{button.disabled=false}
+  }
+  if(saved!=='off'&&!navigator.connection?.saveData){
+   await load()
+   enable(true)
+  }
+  button.hidden=false
+ }
+ window.addEventListener('load',()=>requestAnimationFrame(()=>start().catch(()=>{})),{once:true})
+}
+
+const source=`<h3 id="headline">地图说明</h3><p class="bodytext">首页采用现代地表覆盖与高程数据，适度夸张山体起伏。点击 2D 可切回纸地图。<br><a href="https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/" target="_blank" rel="noopener">Natural Earth I · 地表覆盖 ↗</a><br><br>八种路线颜色对应底部的八个人生阶段。点选阶段或地图上的路线，可聚焦这一段行迹，按年份点选各站。标为“上站”的地点承接上一阶段，跨阶段的行程归入抵达时的阶段。点“全部行迹”可返回总览。<br><br>连线示意相邻两站的先后，并不还原实际道路。箭头指向下一站，实线标出当前一程。再点同一地名可切换到访年份。拖动平移，滚轮或双指缩放。按左右方向键逐站查看。<br><br>点“跟随东坡”从眉山出发，或在任一站点“从此看”。全程漫游中，点右上角可选章节，点“讲稿”或“原文”逐句跳听，点“地图”回到当前站。各站详情中，“诗画”可单独欣赏本幕代表作。点“诗文”可翻看八幕，播放时可按原文逐句跳转。眉山一幕选用苏轼在凤翔追忆童年所写的《和子由蚕市》末六句。八幕均为 Three.js 写意动画，场景随原诗朗诵展开。<br><br>全程由第三人称旁白讲述苏轼的经历，内容依据年谱改写。地图底部连听旁白时，每站之间停留两秒。点播讲述和诗文时，可在进度条右侧调整语速。生平旁白可选男声或女声，选定后全程沿用。诗文按创作年份，分别以青年、中年、晚年苏轼的艺术音色朗读。旁白和朗诵音色由 MiniMax Voice Design 设计，使用 speech-2.8-hd 合成。诗文页的《前赤壁赋》配有 《念奴娇》实时江景动画。八幕行迹配乐由本机 MiniMax Music 3 生成，使用 PocketAiHub 的 MLX 移植版，另配风声、水声与琴音。点“配乐”可单独关闭行迹配乐。八幕诗画使用分龄朗诵，配合各幕音乐。<br><br>本图选取苏轼一生的 31 段经历，涉及 22 个地点。以公历年份为纲，文中未注明的古代月日沿用旧历。眉山出生年按公历计为 1037 年。诗文采用通行版本，部分字句有异文，词作略去小序。</p>
 <div class="links">
 <a href="https://zh.wikisource.org/zh-hans/和子由蠶市" target="_blank" rel="noopener">苏轼 · 《和子由蚕市》 ↗</a>
 <a href="https://m.gushiwen.cn/shiwenv_c097c9be570d.aspx" target="_blank" rel="noopener">苏轼 · 《惠州一绝》 ↗</a>
@@ -1225,7 +1287,7 @@ const online=typeof webEdition!=='undefined'
 const $=s=>document.querySelector(s),map=$('#map'),dlg=$('dialog'),mobile=matchMedia('(max-width:900px),(max-height:540px)')
 let panned=false,i=0,zoom=1,cx=112,cy=31,w,h,scale,ox,oy,part=false,timer=null,positions={},ptr=new Map(),moved=false,hold
 const clamp=(a,b,c)=>Math.max(b,Math.min(c,a)),my=lat=>Math.asinh(Math.tan(lat*Math.PI/180))*180/Math.PI
-const xy=(x,y)=>[ox+(x-cx)*scale,oy+(cy-my(y))*scale]
+const xy=(x,y)=>[ox+(x-cx)*scale,oy+(cy-my(y))*scale-(online&&earthEnabled?earth.offset(x,my(y)):0)]
 const cities=Object.keys(sites),pt=name=>xy(...sites[name])
 const labelOffsets={眉山:[-16,13],成都:[-10,-16],汴京:[-14,-10],徐州:[12,-5],颍州:[-13,5],黄州:[-12,2],庐山:[-8,21],金陵:[-15,-3],扬州:[14,-17],常州:[19,1],湖州:[-16,10],杭州:[15,16],廉州:[-13,-1],雷州:[14,6],儋州:[-14,15],定州:[14,4],藤州:[-13,-2]}
 const captions=[['东海',124,28,'water'],['南海',114,19,'water'],['黄海',123,35,'water'],['渤海',119.4,39.1,'water'],['秦岭',108.4,33.25,'terrain'],['南岭',111.9,24.8,'terrain'],['太行山',112.9,37.6,'terrain',-64],['长江',110.4,30.25,'river',-9],['黄河',109.4,36.6,'river',-73],['四川盆地',105.9,31.55,'terrain'],['武夷山',117.7,27.7,'terrain',-50]]
@@ -1285,7 +1347,7 @@ function routeLines(v){
   const bend=peers.length>1?lane*(a<b?1:-1)*Math.min(len*.23,part?92:46):Math.min(len*.11,part?60:42)*(j%2?1:-1)
   const mx=(x+u)/2-bend*dy/len,my2=(z+y)/2+bend*dx/len
   const k=j===i?' on':'',d=`M${x} ${y} Q${mx} ${my2} ${u} ${z}`
-  let seg=`<g class="${stage===v?'here':''}" data-leg="${j}" data-stage="${stage}" style="--route:${tones[stage]}">${k?`<path class="under" d="${d}"/>`:''}<path class="way${k}" d="${d}"/>`
+  let seg=`<g class="${stage===v?'here':''}" data-leg="${j}" data-stage="${stage}" style="--route:${tones[stage]}">${k||online&&earthEnabled?`<path class="under${k?'':' trace'}" d="${d}"/>`:''}<path class="way${k}" d="${d}"/>`
   if(len>(part?31:50))seg+=`<path class="tip${k}" transform="translate(${(x+2*mx+u)/4},${(y+2*my2+z)/4}) rotate(${Math.atan2(dy,dx)*180/Math.PI})" d="M-6 -4L5 0 -6 4 -3 0Z"/>`
   seg+=`<path class="hit" d="${d}"><title>${periods[stage][0]} · ${a} → ${b}（${stops[j][1]}）</title></path></g>`
   if(k)active=seg;else html+=seg
@@ -1335,6 +1397,7 @@ function draw(){
  scale=Math.max(min,fit*zoom)
  cx=clamp(cx,67.6+ox/scale,146.15-(w-ox)/scale);cy=clamp(cy,(h-oy)/scale+.05,56.2-oy/scale)
  $('#base').setAttribute('viewBox',[cx-ox/scale,-cy-oy/scale,w/scale,h/scale].join(' '))
+ if(online&&earthEnabled)earth.paint(w,h,cx-ox/scale,cy+oy/scale,scale,earthRise)
  positions=Object.fromEntries(cities.map(name=>[name,pt(name)]))
  $('#titles').innerHTML=captions.map(([t,a,b,k,angle=0])=>{
  const [x,y]=xy(a,b)
