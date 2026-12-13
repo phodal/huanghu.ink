@@ -22,9 +22,9 @@ document.addEventListener('DOMContentLoaded',()=>{
 })
 </script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>赠刘景文 — 苏轼</title>
 <style>
-@font-face{font-family:brush;src:url(assets/e8e024b630f556689c09.woff2)}
-@font-face{font-family:song;src:url(assets/5994c8618ca7ce8105d5.woff2)}
-*{box-sizing:border-box}body{height:100dvh;margin:0;background:#263e41;color:#ffedcb;overflow:hidden;font:16px song,serif;--night:0}
+
+
+*{box-sizing:border-box}body{height:100dvh;margin:0;background:#263e41;color:#ffedcb;overflow:hidden;font:16px system-ui, sans-serif;--night:0}
 canvas,#grain,.shade{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 canvas{pointer-events:auto;cursor:pointer;opacity:0;transition:opacity .6s}.ready canvas{opacity:1}
 #grain{background:url(assets/542d80fecd86318013d0.png);opacity:.043;mix-blend-mode:overlay}
@@ -33,13 +33,13 @@ h1,h2,p{margin:0;font-weight:400}
 #cover,#lyrics{position:absolute;left:clamp(6vw,11vw,16vw);top:8.5vh;display:flex;flex-direction:row-reverse;gap:1.3vh;pointer-events:none;color:#152a29;text-shadow:0 0 16px #ffeac78a;transition:opacity .65s,transform .85s}
 #cover{align-items:flex-start}
 h1,#lyrics span,.author,.tune{writing-mode:vertical-rl}
-h1{font:clamp(48px,9.52vh,134px)/1.07 brush;letter-spacing:.02em}
-.tune{font:5.6vh/1.04 brush;letter-spacing:.04em;margin-top:.6vh}
+h1{font:clamp(48px,9.52vh,134px)/1.07 DongpoInk,DongpoTitle,system-ui;letter-spacing:.02em}
+.tune{font:5.6vh/1.04 DongpoInk,DongpoTitle,system-ui;letter-spacing:.04em;margin-top:.6vh}
 .author{display:flex;align-items:center;margin-top:1.3vh;gap:1.7vh;font-size:2.05vh;letter-spacing:.22em}
-.seal{display:inline-flex;align-items:center;justify-content:center;background:#a5321d;color:#fff1c9;border:1.5px solid #a5321d;box-shadow:inset 0 0 0 1px #ffe0a7;padding:4px 2px;border-radius:3px;letter-spacing:.04em;font:2.1vh/1 brush;transform:rotate(-4deg)}
+.seal{display:inline-flex;align-items:center;justify-content:center;background:#a5321d;color:#fff1c9;border:1.5px solid #a5321d;box-shadow:inset 0 0 0 1px #ffe0a7;padding:4px 2px;border-radius:3px;letter-spacing:.04em;font:2.1vh/1 DongpoInk,DongpoTitle,system-ui;transform:rotate(-4deg)}
 .started #cover{visibility:hidden;opacity:0;transform:translateY(-1.5vh)}
 .finished #cover{color:#ffe4ae}
-#lyrics{gap:2.2vh;font:5.5vh/1.16 brush;letter-spacing:.065em;left:10%;top:9%;color:#162d2b;text-shadow:0 0 9px #ffe6b7b0,0 0 3px #fff2d48a}
+#lyrics{gap:2.2vh;font:5.5vh/1.16 DongpoInk,DongpoTitle,system-ui;letter-spacing:.065em;left:10%;top:9%;color:#162d2b;text-shadow:0 0 9px #ffe6b7b0,0 0 3px #fff2d48a}
 .moonlight #lyrics{color:#ffedc8;text-shadow:0 1px 10px #222c34}#lyrics span{transition:opacity .14s}
 #lyrics span:nth-child(2){margin-top:3.7vh}#lyrics span:nth-child(3){margin-top:7.8vh}
 @keyframes inkIn{from{opacity:0;filter:blur(6px);transform:translateY(-.25em)}to{opacity:1;filter:none;transform:none}}
@@ -59,7 +59,7 @@ svg{height:21px;width:21px;fill:none;stroke:currentColor;stroke-width:1.55;strok
 .alt,.playing #play .orig,.mute .orig,.full #full .orig{display:none}.playing #play .alt,.mute .alt,.full #full .alt{display:block}
 dialog{color:#1e3634;border:none;background:#f6ebd4;padding:36px clamp(15px,4vw,60px);text-align:center;max-width:94vw;max-height:88dvh}
 dialog::backdrop{background:#06131880;backdrop-filter:blur(6px)}
-dialog h2{font:32px brush;margin:6px 0 8px}dialog small{letter-spacing:.18em;color:#9d4028}
+dialog h2{font:32px DongpoInk,DongpoTitle,system-ui;margin:6px 0 8px}dialog small{letter-spacing:.18em;color:#9d4028}
 #close{position:absolute;right:14px;top:12px;padding:5px}
 #text button span:hover{color:#a03821;text-decoration:underline;text-underline-offset:5px}#text{margin-top:20px}#text button{display:block;margin:auto;line-height:2.3;font-size:clamp(12px,3.8vw,18px);letter-spacing:.05em}
 #text button:nth-child(5){margin-top:15px}dialog button:hover{color:#ac4020}
@@ -75,21 +75,24 @@ dialog h2{font:32px brush;margin:6px 0 8px}dialog small{letter-spacing:.18em;col
  #grain{opacity:.075;mix-blend-mode:multiply}
  footer{filter:drop-shadow(0 1px 3px #102633)}
  @media(max-aspect-ratio:1/1){#lyrics,#cover{left:6%}#lyrics{font-size:min(4.75vh,8.7vw)}}
- </style><style>@font-face{font-family:DongpoTitle;src:url("assets/809c8b935a1f0ee4fa90.woff2") format("woff2");font-display:swap}
-.online .brand h1,.verseInk,.signature p,.question p:first-child,.question p:last-child{font-family:DongpoInk,DongpoTitle,Song,serif;font-weight:400;font-synthesis:none}
-#detail h2,#mini strong,.sheet h3,#jIndex h2,#jCard h2,#jEnd h2,#rail button b,#cinBar strong,.terrain,.water,.river{font-family:DongpoTitle,Song,serif;font-synthesis:none;font-weight:400}
-#jCast b,#jList .jBio summary b,.sheet .person h3{font-family:Song,'Songti SC',serif;font-weight:600}
-#detail .stageFilm b{font-family:DongpoInk,DongpoTitle,Song,serif;font-weight:400;font-synthesis:none}
+ </style><style>@font-face{font-family:DongpoTitle;src:url(assets/c953baf1fee869d2a1cc.woff2);font-display:swap;unicode-range:U+4E1C,U+4EA4,U+4ED5,U+5165,U+51FA,U+5317,U+5357,U+548C,U+56DB,U+5730,U+5761,U+5802,U+592A,U+5937,U+5B50,U+5BA6,U+5C11,U+5C45,U+5C71,U+5C81,U+5CAD,U+5DDD,U+5DDE,U+5E02,U+5E74,U+5F52,U+65B9,U+6708,U+671D,U+6B66,U+6C5F,U+6CB3,U+6D77,U+6E21,U+6E24,U+6E38,U+7531,U+76C6,U+7709,U+79E6,U+8282,U+8695,U+8700,U+884C,U+8C2A,U+8FD4,U+8FDC,U+9009,U+91CD,U+957F,U+9EC4}
+@font-face{font-family:DongpoTitle;src:url(assets/00a838ce1a8e052fd388.woff2);font-display:swap;unicode-range:U+5DBA,U+6771,U+6B72,U+6B78,U+7BC0,U+8836,U+8B2B,U+904A,U+9060,U+9078,U+9577,U+9EC3}
+@font-face{font-family:DongpoTitle;src:url(assets/5d3576689008e1eb4a86.woff2);font-display:swap;unicode-range:U+4E00,U+4E0A,U+4E0B,U+4E0E,U+4E1A,U+4E2A,U+4E2D,U+4E4B,U+4E50,U+4E59,U+4E86,U+4E8C,U+4E91,U+4EAC,U+4EBA,U+4ECB,U+4ECE,U+4F50,U+4FEE,U+500B,U+510B,U+5149,U+5167,U+5168,U+516B,U+516D,U+5171,U+5173,U+5176,U+5185,U+51E0,U+51E4,U+5206,U+5207,U+5218,U+521D,U+5225,U+522B,U+5230,U+524D,U+5289,U+529F,U+5341,U+5343,U+536F,U+53C2,U+53C3,U+53D6,U+53E4,U+53F6,U+53F8,U+540C,U+540E,U+542C,U+5510,U+554F,U+56DE,U+56FE,U+5716,U+57CE,U+58C1,U+58F0,U+591C,U+5922,U+5934,U+5973,U+5974,U+59CB,U+59DC,U+5A07,U+5B0C,U+5B57,U+5B89,U+5B8B,U+5B9A,U+5BA4,U+5BB6,U+5BB9,U+5BC6,U+5BE5,U+5BFC,U+5C0E,U+5C4F,U+5C55,U+5E38,U+5E55,U+5E73,U+5E7E,U+5E90,U+5EA6,U+5EC9,U+5EEC,U+5F00,U+5F17,U+5F20,U+5F35,U+5F55,U+5F71,U+5F84,U+5F8C,U+5F90,U+5F91,U+5F9E,U+5FC3,U+5FC6,U+5FF5,U+6000,U+600E,U+60E0,U+61B6,U+61F7,U+6210,U+6211,U+6253,U+626C,U+62E9,U+6362,U+63DA,U+63DB,U+64AD,U+64C7,U+6536,U+653E,U+6587,U+65B0,U+65C1,U+65E5,U+65E7,U+65F6,U+660E,U+6620,U+6625,U+662F,U+6642,U+666F,U+6670,U+6674,U+6709,U+672A,U+676D,U+6797,U+6837,U+68A6,U+696D,U+6A02,U+6A23,U+6A58,U+6A59,U+6B27,U+6B4C,U+6B50,U+6B63,U+6B65,U+6BB5,U+6C0F,U+6C34,U+6C5D,U+6C60,U+6C74,U+6CE2,U+6CE5,U+6D35,U+6D41,U+6D88,U+6E05,U+6E11,U+6E56,U+6F2B,U+6FA0,U+722A,U+7247,U+7248,U+7269,U+72EC,U+7368,U+738B,U+751F,U+7535,U+7537,U+753B,U+756B,U+767B,U+767D,U+7684,U+7686,U+76EE,U+770B,U+77F3,U+79CB,U+7A0B,U+7A3F,U+7A7F,U+7AD9,U+7AE0,U+7AF9,U+7B2C,U+7D39,U+7D55,U+7DA0,U+7ECD,U+7EDD,U+7EFF,U+7FD4,U+8072,U+807D,U+80FD,U+8207,U+820A,U+82CF,U+83AB,U+8449,U+85CF,U+85E4,U+8607,U+8654,U+88AB,U+88E1,U+8944,U+897F,U+89C0,U+89C2,U+8A18,U+8A5E,U+8A69,U+8AAA,U+8ABF,U+8B1B,U+8BB0,U+8BB2,U+8BCD,U+8BD7,U+8BF4,U+8C03,U+8CE6,U+8D08,U+8D4B,U+8D60,U+8D64,U+8D76,U+8D95,U+8DE1,U+8EFE,U+8F09,U+8F4D,U+8F7C,U+8F7D,U+8F99,U+8FC7,U+8FC8,U+8FDB,U+8FF9,U+901F,U+9032,U+904E,U+9081,U+90D1,U+90FD,U+912D,U+914D,U+9152,U+91CC,U+91D1,U+9304,U+9589,U+958B,U+958F,U+95CA,U+95DC,U+95ED,U+95EE,U+95F0,U+9614,U+9633,U+9636,U+9648,U+9673,U+9675,U+967D,U+968E,U+96C6,U+96E8,U+96EA,U+96F2,U+96F7,U+96FB,U+982D,U+984C,U+988D,U+9898,U+98A8,U+98CE,U+98F2,U+996E,U+9996,U+99AC,U+9A6C,U+9CF3,U+9D3B,U+9E3F}
+
+.online .brand h1,.verseInk,.signature p,.question p:first-child,.question p:last-child{font-family:DongpoInk,DongpoTitle,system-ui, sans-serif;font-weight:400;font-synthesis:none}
+#detail h2,#mini strong,.sheet h3,#jIndex h2,#jCard h2,#jEnd h2,#rail button b,#cinBar strong,.terrain,.water,.river{font-family:DongpoTitle,system-ui, sans-serif;font-synthesis:none;font-weight:400}
+#jCast b,#jList .jBio summary b,.sheet .person h3{font-family:system-ui, sans-serif;font-weight:600}
+#detail .stageFilm b{font-family:DongpoInk,DongpoTitle,system-ui, sans-serif;font-weight:400;font-synthesis:none}
 #cover .seal{background:transparent url("assets/8f84788ddf2080b71d02.png") left top/200% 100% no-repeat;width:1.32em;height:2.35em;box-sizing:border-box;color:transparent;text-shadow:none;box-shadow:none;border:none;border-radius:0;padding:0}
-#jNext,.jPoemTitle,#jList .jNote blockquote+small,.series .poemLink,#journey.poetry #jNow{font-family:DongpoTitle,Song,serif;font-weight:400;font-synthesis:none}
-#journey #jEnd p{font-family:DongpoInk,DongpoBrush,Song,serif;font-synthesis:none}
+#jNext,.jPoemTitle,#jList .jNote blockquote+small,.series .poemLink,#journey.poetry #jNow{font-family:DongpoTitle,system-ui, sans-serif;font-weight:400;font-synthesis:none}
+#journey #jEnd p{font-family:DongpoInk,DongpoBrush,system-ui, sans-serif;font-synthesis:none}
 @font-face{font-family:DongpoInk;src:url("assets/cae17f3a13ebf62964de.woff2") format("woff2");font-display:swap}
 @font-face{font-family:DongpoBrush;src:url("assets/49bb36eb65e195baa64e.woff2") format("woff2");font-display:swap}
 #cover h1,#cover .tune,#lyrics,#lyrics span,#text button,dialog:has(#text) h2,
 .sheet .verse,.sheet:has(.verse) #headline,.filmTile b,.mediaList button span,
 #journey.poetry #jList .jPassage button,#journey.poetry #jIndex h2,
 #journey .jNote blockquote,#journey .jFallback,#jList .jWork{
- font-family:DongpoInk,DongpoBrush,Song,serif;font-weight:400;font-synthesis:none
+ font-family:DongpoInk,DongpoBrush,system-ui, sans-serif;font-weight:400;font-synthesis:none
 }
 #lyrics,#text button{font-feature-settings:"ss02"}#lyrics span:nth-child(even){font-feature-settings:"salt","ss02"}</style></head><body>
 <canvas aria-label="赠刘景文三维动画"></canvas><div id="grain"></div><div class="shade"></div>
