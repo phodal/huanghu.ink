@@ -616,6 +616,7 @@ body:not(.focused) #lines:not(.preview) g.here .way{stroke-width:2.8}
  .online #tour:has(small){grid-template-columns:18px auto}
  .online #tour:has(small) :is(span,small){grid-column:2}
 }
+#prologue .mountains{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#f6e9c9}
 
 #detail .cityscape{--city0:url(assets/a66ffffb55c9dc48201d.webp)}
 </style></head><body>
@@ -796,7 +797,7 @@ const works=[
 ['被酒独行·其一','诗',1099,27,'但寻牛矢觅归路，家在牛栏西复西。','出自《被酒独行，遍至子云、威、徽、先觉四黎之舍三首》。儋州的竹藤小径上，半醉的苏轼认不清路，索性循着牛粪找回家去。','半醒半醉问诸黎，竹刺藤梢步步迷。|但寻牛矢觅归路，家在牛栏西复西。']
 ]
 
-const webEdition={"movie": "assets/5ee37c9a4dd55ccc3ffb.js", "m": "assets/6e70de9d724f2fc4535a.mp3", "f": "assets/1e79b137ea81e35282f6.mp3", "river": "assets/ebe0d64a32f755876c63.webp", "poster": "assets/6d489a9aceeac8794dc4.webp"};
+const webEdition={"terrain": "assets/61d5ae58957c25e8ef58.js", "heights": "assets/bb1cf3b981fedbac721d.bin", "movie": "assets/3c2aa7a1815d28bcc0cf.js", "m": "assets/80119671364807bbbd1d.mp3", "f": "assets/b1ff409980e6a6c5c84b.mp3", "river": "assets/ebe0d64a32f755876c63.webp", "poster": "assets/6d489a9aceeac8794dc4.webp"};
 // Only loaded in the static web edition.
 function scenePage(f){
  if(f.page)return Promise.resolve(f.page)
@@ -992,6 +993,29 @@ async function mountRiver(){
  }
  frame.srcdoc=page.replace(/<audio\b[^>]*>/,'<audio preload="none" muted>').replace('</head>','<style>body>*:not(canvas){display:none!important}</style></head>')
  box.append(frame)
+}
+
+// Cache the elevation data, never a WebGL context. Each player owns and releases its scene.
+let mountainAssets
+function prepareMountains(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData||
+    !window.DecompressionStream||!canDraw())return null
+ if(!mountainAssets){
+  const relief=new Image()
+  relief.src=$('#base image').getAttribute('href')
+  mountainAssets=Promise.all([
+   import('./'+webEdition.terrain),
+   fetch(webEdition.heights).then(async response=>{
+    if(!response.ok)throw Error('Missing terrain')
+    const decoded=response.body.pipeThrough(new DecompressionStream('gzip'))
+    const bytes=new Uint8Array(await new Response(decoded).arrayBuffer())
+    if(bytes.length!==1001*861)throw Error('Invalid terrain')
+    return bytes
+   }),relief.decode()
+  ]).then(([module,dem])=>()=>module.create(dem,stops,n=>[sites[n][0],-my(sites[n][1])],relief))
+   .catch(()=>{mountainAssets=null;return null})
+ }
+ return mountainAssets
 }
 
 const source=`<h3 id="headline">地图说明</h3><p class="bodytext">八种路线颜色对应底部的八个人生阶段。点选阶段或地图上的路线，可聚焦这一段行迹，按年份点选各站。标为“上站”的地点承接上一阶段，跨阶段的行程归入抵达时的阶段。点“全部行迹”可返回总览。<br><br>连线示意相邻两站的先后，并不还原实际道路。箭头指向下一站，实线标出当前一程。再点同一地名可切换到访年份。拖动平移，滚轮或双指缩放。按左右方向键逐站查看。<br><br>点“跟随东坡”从眉山出发，或在任一站点“从此看”。全程漫游中，点右上角可选章节，点“讲稿”或“原文”逐句跳听，点“地图”回到当前站。各站详情中，“诗画”可单独欣赏本幕代表作。点“诗文”可翻看八幕，播放时可按原文逐句跳转。眉山一幕选用苏轼在凤翔追忆童年所写的《和子由蚕市》末六句。八幕均为 Three.js 写意动画，场景随原诗朗诵展开。<br><br>全程由第三人称旁白讲述苏轼的经历，内容依据年谱改写。地图底部连听旁白时，每站之间停留两秒。点播讲述和诗文时，可在进度条右侧调整语速。生平旁白可选男声或女声，选定后全程沿用。诗文按创作年份，分别以青年、中年、晚年苏轼的艺术音色朗读。旁白和朗诵音色由 MiniMax Voice Design 设计，使用 speech-2.8-hd 合成。诗文页的《前赤壁赋》配有 《念奴娇》实时江景动画。八幕行迹配乐由本机 MiniMax Music 3 生成，使用 PocketAiHub 的 MLX 移植版，另配风声、水声与琴音。点“配乐”可单独关闭行迹配乐。八幕诗画使用分龄朗诵，配合各幕音乐。<br><br>本图选取苏轼一生的 31 段经历，涉及 22 个地点。以公历年份为纲，文中未注明的古代月日沿用旧历。眉山出生年按公历计为 1037 年。诗文采用通行版本，部分字句有异文，词作略去小序。</p>
@@ -1644,7 +1668,24 @@ function openingScene(view,clock,reduced){
  const lines=[...ink.querySelectorAll('p')],stamp=ink.querySelector('b')
  const ask=[...overlay.querySelector('.question').children],signature=overlay.querySelector('.signature')
  const stage=films[3]
- let closed=false
+ let closed=false,terrain
+ const question=overlay.querySelector('.question')
+ prepareMountains()?.then(create=>{
+  if(!create||closed||clock()>9)return
+  try{
+   terrain=create()
+   terrain.canvas.className='mountains'
+   terrain.draw(0,view.clientHeight>view.clientWidth)
+   overlay.prepend(terrain.canvas)
+   question.hidden=signature.hidden=true
+  }catch{fallback()}
+ })
+ function fallback(){
+  terrain?.canvas.remove()
+  terrain?.close()
+  terrain=null
+  question.hidden=signature.hidden=false
+ }
  // The original scene owns the water and birds. Only its timeline is slaved to the short excerpt.
  if(!reduced&&!navigator.connection?.saveData&&canDraw())scenePage(stage).then(page=>{
   if(closed||clock()>6.5)return
@@ -1692,13 +1733,19 @@ function openingScene(view,clock,reduced){
     if(!reduced)ch.style.transform='translateY('+((1-q)*9)+'px)'
    }))
    stamp.style.opacity=ease((t-1.15)/.6)
-   if(t>7.2)rewind(t-7.78)
+   if(t>7.2){
+    if(terrain){
+     try{terrain.draw(t-7.78,view.clientHeight>view.clientWidth)}
+     catch{fallback()}
+    }
+    if(!terrain)rewind((t-7.78)*.605)
+   }
    if(t>8.2)river.querySelector('iframe')?.remove()
-   ask.forEach((el,k)=>el.style.opacity=ease((t-[7.78,8.31,9.18][k])/.45)*(1-ease((t-10.76)/.45)))
-   signature.style.opacity=ease((t-11.16)/.48)*(1-ease((t-13.38)/.42))
+   ask.forEach((el,k)=>el.style.opacity=ease((t-[7.78,8.31,9.18][k])/.45)*(1-ease((t-13.13)/.45)))
+   signature.style.opacity=ease((t-13.68)/.48)*(1-ease((t-17.33)/.42))
 
   },
-  close(){closed=true;overlay.remove()}
+  close(){closed=true;terrain?.close();overlay.remove()}
  }
 }
 
@@ -1772,7 +1819,7 @@ const runJourney=(()=>{
   total=0
   for(const x of seq){
    x.start=total
-   x.length=x.intro?13.83:x.poem?durations[x.v]:track(sid(x.j)).duration
+   x.length=x.intro?17.78:x.poem?durations[x.v]:track(sid(x.j)).duration
    x.span=x.length
    total+=x.span
   }
