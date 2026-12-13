@@ -698,7 +698,25 @@ dialog .close{margin-left:-56px;z-index:3}
 }
 
 #detail .cityscape{--city0:url(assets/a66ffffb55c9dc48201d.webp)}
-</style></head><body>
+</style></head><body><style>
+#atlasWait,.inkWait{font:14px/1.6 system-ui,sans-serif;letter-spacing:.04em;pointer-events:none}
+#atlasWait{position:fixed;inset:0;z-index:50;display:grid;align-content:center;justify-items:center;gap:12px;background:#f8f2e2;color:#395047;animation:inkDelay .28s both}
+#atlasWait b{font:32px/1.4 'Songti SC',serif;letter-spacing:.19em;margin-left:.19em;color:#233a32}
+#atlasWait:after,.inkWait:before{content:'';display:inline-block;background:linear-gradient(90deg,#a5382322,#a53823,#a5382322);background-size:200% 100%;animation:inkSweep 1.45s linear infinite}
+#atlasWait:after{width:134px;height:2px}
+.inkWait{position:fixed;left:50%;top:calc(var(--top) + 62px);transform:translateX(-50%);z-index:8;width:max-content;max-width:90%;background:#18342ff2;color:#fff7df;padding:7px 14px;border-radius:22px;text-align:center;box-shadow:0 2px 12px #182c2426;animation:inkDelay .36s both}
+.inkWait:before{width:24px;height:3px;vertical-align:middle;margin-right:9px;background-image:linear-gradient(90deg,#ffedbe44,#ffedbe,#ffedbe44)}
+.inkWait:empty,#journey.buffering:after,body:has(> .inkWait:not(#terrainWait):not(:empty)) #terrainWait{display:none}
+#journey .inkWait{position:absolute;top:66%;z-index:3}
+#journey:has(#jIndex:not([hidden])) .inkWait{display:none}
+#filmStatus{font:14px/1.6 system-ui,sans-serif}
+@keyframes inkSweep{to{background-position:-200% 0}}
+@keyframes inkDelay{0%,75%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#atlasWait:after,.inkWait:before{animation:none}}
+</style>
+<div id="atlasWait" role="status"><b>东坡行记</b>正在载入行迹地图</div>
+<div class="inkWait" role="status" id="terrainWait"></div>
+
 <header class="online"><div class="brand"><svg class="mark" viewBox="0 0 60 44" stroke-width="1.2"><circle cx="39" cy="11" r="7" fill="#b53f2a" stroke="none"/><path fill="#2c2d26" stroke="none" d="M0 35 10 27 16 19 19 20 26 7 31 18 34 16 42 28 46 25 60 36 45 29 44 31 35 22 36 27 31 22 26 13 23 23 26 20 17 33 18 27 14 29 16 24Z"/><path d="M5 36q13-5 23-2t26 2M15 39q5-2 16-1t13 1M27 29l3-4 2 5m-15-15-3-2-4 1"/></svg><h1 aria-label="东坡行记">東坡行記</h1><small>北宋　1037 — 1101</small></div>
 <div class="tools"><button id="tour" title="从眉山开始，连看 31 站与八幕诗画"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>看全程</button><button id="cinLaunch" title="电影放映" aria-label="电影放映"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9v6l5-3zM3 8h3m-3 4h3m-3 4h3M18 8h3m-3 4h3m-3 4h3"/></svg>电影</button><button aria-label="相关人物" id="friends" title="人物与关系" onclick="show('allPeople')"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-2a7 5 0 0 1 14 0v2m-1-16a3.5 3.5 0 0 1 0 7m3 3q4 1 4 6"/></svg><span class="mobileLabel">人物</span></button><button id="poetry" onclick="show('gallery')" title="诗画八幕与诗文朗读" aria-label="诗画八幕与诗文朗读"><svg viewBox="0 0 24 24"><path d="M12 6Q7 2 2 4v15q6-2 10 1 4-3 10-1V4q-5-2-10 2v14"/></svg><span class="mobileLabel">诗文</span></button><button id="music" aria-pressed="false" aria-label="配乐" title="播放配乐《江上清风》"><svg viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="5.5" cy="18.5" rx="3.5" ry="2.5"/><ellipse cx="17.5" cy="16.5" rx="3.5" ry="2.5"/></svg><span>配乐</span></button><div class="switch"><button id="all" aria-pressed="true">全部行迹</button><button id="part" aria-pressed="false">分段查看</button></div><i class="separator"></i><button id="about" title="地图说明与资料" aria-label="地图说明与资料"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></svg><span>说明</span></button><button id="full" title="切换全屏" aria-label="切换全屏" class="icon"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></header>
 <main>
@@ -919,7 +937,39 @@ function loadCinema(){
  }
  document.head.append(script)
 }
+function setupLoading(){
+ document.addEventListener('DOMContentLoaded',()=>$('#atlasWait').remove(),{once:true})
+ const status=parent=>{
+  const box=document.createElement('div')
+  box.className='inkWait'
+  box.setAttribute('role','status')
+  parent.append(box)
+  return box
+ }
+ const tourWait=status(journey)
+ const update=()=>{
+  let text=''
+  if(journey.classList.contains('buffering')){
+   if(journey.classList.contains('opening'))text='正在载入开场朗诵'
+   else if(journey.classList.contains('poetry'))text='正在载入诗画与朗诵'
+   else text='正在载入旁白'
+  }
+  if(tourWait.textContent!==text)tourWait.textContent=text
+ }
+ new MutationObserver(update).observe(journey,{attributes:true,attributeFilter:['class']})
+ const voiceWait=status(document.body)
+ const voiceState=()=>{
+  const waiting=!speech.paused&&!speech.ended&&!speech.error&&speech.readyState<3
+  if(waiting){
+   const parent=dlg.open?dlg:document.body
+   if(voiceWait.parentNode!==parent)parent.append(voiceWait)
+  }
+  voiceWait.textContent=waiting?(clip.startsWith('p')?'正在载入朗诵':'正在载入'+stops[i][2]+'旁白'):''
+ }
+ for(const event of ['play','waiting','playing','pause','canplay','ended','error','emptied'])speech.addEventListener(event,voiceState)
+}
 function setupOnline(){
+ setupLoading()
  const root=document.documentElement
  for(const key of ['portraits','more']){
   const image=new Image()
@@ -983,7 +1033,21 @@ function updateOnline(){
 }
 function onlineFilm(frame,f){
  const status=$('#filmStatus')
- status.hidden=false;status.textContent='正在展开《'+f.title+'》…'
+ const show=text=>{
+  status.hidden=!text
+  status.textContent=text
+ }
+ show('正在载入《'+f.title+'》画面')
+ const watchAudio=a=>{
+  const update=()=>{
+   if(!frame.isConnected)return
+   if(a.error)show('朗诵未能载入，请返回重试')
+   else if(a.paused||a.ended||a.readyState>=3)show('')
+   else show(a.currentTime>0?'正在缓冲朗诵…':'正在载入《'+f.title+'》朗诵')
+  }
+  for(const event of ['play','waiting','canplay','playing','pause','ended','error'])a.addEventListener(event,update)
+  update()
+ }
  frame.style.background='center / cover url('+f.poster+')'
  if(!canDraw()){
   // Reuse the same full narration even if the browser cannot create a WebGL context.
@@ -992,7 +1056,7 @@ function onlineFilm(frame,f){
    const doc=frame.contentDocument
    const a=doc?.querySelector('audio')
    if(!a||!frame.isConnected)return
-   status.hidden=true
+   watchAudio(a)
    a.ontimeupdate=()=>{
     const k=f.cues.findLastIndex(t=>t<=a.currentTime)
     doc.querySelector('h2').textContent=lines[k]||f.title
@@ -1008,14 +1072,13 @@ function onlineFilm(frame,f){
   if(!frame.isConnected||!doc||doc.URL==='about:blank')return
   const player=doc.querySelector('#play'),a=doc.querySelector('audio')
   if(!player||!a){status.textContent='诗画未能载入，请返回重试';return}
-  status.hidden=true
-  if(a.paused)player.click()
+  watchAudio(a)
+  if(a.paused&&!a.error)player.click()
   const retry=()=>{
-   if(!a.paused||!frame.isConnected||a.currentTime>0)return
+   if(a.error||!a.paused||!frame.isConnected||a.currentTime>0)return
    status.textContent='点画面下方的播放键，开始吟诵'
    status.hidden=false
   }
-  a.addEventListener('playing',()=>{if(frame.isConnected)status.hidden=true})
   setTimeout(retry,1700)
  })
  frame.src=f.url
@@ -1149,6 +1212,17 @@ function setupGeography(){
   let saved
   try{saved=localStorage.getItem('atlas-terrain')}catch{}
   async function load(){
+   const tip=$('#terrainWait')
+   tip.textContent='正在载入立体地形，可先点选城市'
+   try{await loadTerrain()}
+   catch(error){
+    tip.textContent='立体地形未能载入，已使用纸地图'
+    setTimeout(()=>{tip.textContent=''},3000)
+    throw error
+   }
+   tip.textContent=''
+  }
+  async function loadTerrain(){
    const module=await import('./'+webEdition.geography)
    earth=await module.reliefMap($('#base'),webEdition.cover,webEdition.elevation)
    $('#grain').before(earth.canvas)
@@ -1173,7 +1247,7 @@ function setupGeography(){
   }
   button.hidden=false
  }
- window.addEventListener('load',()=>requestAnimationFrame(()=>start().catch(()=>{})),{once:true})
+ document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>start().catch(()=>{})),{once:true})
 }
 
 const source=`<h3 id="headline">地图说明</h3><p class="bodytext"><a href="https://xiaoxue.iis.sinica.edu.tw/chongxi/copyright.htm" target="_blank" rel="noopener">「東坡」「行記」印文 · 崇羲篆體 © 中央研究院 2022 · CC BY-ND 3.0 TW ↗</a><br><a href="assets/be2f4d04e53358048c16.txt" target="_blank" rel="noopener">东坡集字 · 馆藏出处与补字说明 ↗</a><br>台北故宫博物院《宋四家真蹟》《前赤壁賦》图版，CC BY 4.0。浪、淘、坡、行由本项目补写。<br><br>首页采用现代地表覆盖与高程数据，适度夸张山体起伏。点击 2D 可切回纸地图。<br><a href="https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/" target="_blank" rel="noopener">Natural Earth I · 地表覆盖 ↗</a><br><br>八种路线颜色对应底部的八个人生阶段。点选阶段或地图上的路线，可聚焦这一段行迹，按年份点选各站。标为“上站”的地点承接上一阶段，跨阶段的行程归入抵达时的阶段。点“全部行迹”可返回总览。<br><br>连线示意相邻两站的先后，并不还原实际道路。箭头指向下一站，实线标出当前一程。再点同一地名可切换到访年份。拖动平移，滚轮或双指缩放。按左右方向键逐站查看。<br><br>点“跟随东坡”从眉山出发，或在任一站点“从此看”。全程漫游中，点右上角可选章节，点“讲稿”或“原文”逐句跳听，点“地图”回到当前站。各站详情中，“诗画”可单独欣赏本幕代表作。点“诗文”可翻看八幕，播放时可按原文逐句跳转。眉山一幕选用苏轼在凤翔追忆童年所写的《和子由蚕市》末六句。八幕均为 Three.js 写意动画，场景随原诗朗诵展开。<br><br>全程由第三人称旁白讲述苏轼的经历，内容依据年谱改写。地图底部连听旁白时，每站之间停留两秒。点播讲述和诗文时，可在进度条右侧调整语速。生平旁白可选男声或女声，选定后全程沿用。诗文按创作年份，分别以青年、中年、晚年苏轼的艺术音色朗读。旁白和朗诵音色由 MiniMax Voice Design 设计，使用 speech-2.8-hd 合成。诗文页的《前赤壁赋》配有 《念奴娇》实时江景动画。八幕行迹配乐由本机 MiniMax Music 3 生成，使用 PocketAiHub 的 MLX 移植版，另配风声、水声与琴音。点“配乐”可单独关闭行迹配乐。八幕诗画使用分龄朗诵，配合各幕音乐。<br><br>本图选取苏轼一生的 31 段经历，涉及 22 个地点。以公历年份为纲，文中未注明的古代月日沿用旧历。眉山出生年按公历计为 1037 年。诗文采用通行版本，部分字句有异文，词作略去小序。</p>
