@@ -878,8 +878,81 @@ body:has(.tracing) #map #lines g{opacity:.12}
 </dialog>
 <button id="quickVoice" aria-label="听本站旁白"></button>
 <button id="moreMenu" aria-controls="extras" aria-expanded="false" aria-label="更多选项"><svg viewBox="0 0 24 24"><path d="M4 12h.3m7.5 0h.3m7.5 0h.3" stroke-width="3.6"/></svg><span>更多</span></button>
-<nav id="extras" aria-label="更多选项" hidden></nav>
+<nav id="extras" aria-label="更多选项" hidden><button id="amapEntry">高德看今址</button></nav>
 <div id="filmStatus" role="status" hidden></div>
+<style>
+#extras{max-height:calc(100dvh - var(--top) - 12px);overflow-y:auto;overscroll-behavior:contain}
+#todayMap h2,#todayMap .x{flex:none}
+#todayMap .view{position:relative}
+#todayMap .view::before{content:'正在载入高德地图…';position:absolute;inset:0;display:grid;place-items:center;color:#5d5749;font:14px system-ui}
+#todayMap iframe{position:relative}
+#todayMap .view.loaded::before{display:none}
+#detail .row{flex-wrap:wrap}
+#detail .modern{font-size:12px;max-width:9em}
+#detail .openGaode{margin-left:auto;color:#285e59;padding:6px 0 6px 6px;display:flex;gap:3px;align-items:center;white-space:nowrap;font:14px system-ui}
+#detail .openGaode svg{stroke:currentColor;height:17px;width:17px;fill:none;stroke-width:1.7}
+#todayMap{padding:0;width:min(900px,95vw);max-width:95vw;margin:auto;max-height:94dvh;border:1px solid #c6b591;background:#fffcf2;color:#213933;border-radius:10px}
+#todayMap::backdrop{background:#102d29a8}
+#todayMap .topline,#todayMap .bottomline{padding:12px 18px;display:flex;align-items:center;gap:12px}
+#todayMap h2{font:32px DongpoTitle,serif;margin:0}
+#todayMap small{font:13px/1.55 system-ui;color:#65533f}
+#todayMap .x{margin-left:auto;font:28px/1 system-ui;width:40px;height:40px}
+#todayMap .view{height:min(55dvh,510px);background:#f1ecdf}
+#todayMap iframe{display:block;border:none;width:100%;height:100%}
+#todayMap .bottomline{flex-wrap:wrap;gap:8px}
+#todayMap select{min-width:0;flex:1;max-width:340px;padding:8px;border:1px solid #b9b09c;background:#fffcf2;font:15px system-ui;color:inherit}
+#todayMap a{margin-left:auto;color:#fff7e3;background:#84382b;border-radius:5px;padding:10px 14px;text-decoration:none;font:14px system-ui}
+#todayMap p{margin:0 18px 14px;font:13px/1.55 system-ui;color:#5d5749}
+@media(max-width:540px){#todayMap .topline,#todayMap .bottomline{padding:10px}#todayMap p{margin:0 10px 10px}#todayMap .view{height:49dvh}#todayMap h2{font-size:26px}#todayMap select{font-size:13px}#todayMap a{padding:9px;font-size:13px}}
+</style>
+<dialog id="todayMap" aria-label="高德地图查看现代位置">
+<div class="topline"><h2></h2><small></small><button class="x" aria-label="关闭今址地图">×</button></div>
+<div class="view"></div>
+<div class="bottomline"><select aria-label="切换行迹站点"></select><a target="_blank" rel="noopener noreferrer">打开高德 ↗</a></div>
+<p>今址按现代地名近似定位。若地图未显示或定位有误，可点「打开高德」查看。</p>
+</dialog>
+<script>
+const currentMap=(()=>{
+const dialog=document.querySelector('#todayMap'),area=dialog.querySelector('.view'),select=dialog.querySelector('select')
+const label='高德看今址'
+function init(){
+ select.replaceChildren(...stops.map(([,year,city],j)=>new Option(String(j+1).padStart(2,'0')+'　'+city+' · '+year,j)))
+ $('#amapEntry').onclick=openToday
+}
+function locate(index){
+ const [,year,city]=stops[index], [lng,lat,now]=sites[city]
+ select.value=index
+ dialog.querySelector('h2').textContent=city
+ dialog.querySelector('small').textContent=year+'　今'+now
+ const link=new URL('https://uri.amap.com/marker')
+ link.search=new URLSearchParams({position:lng+','+lat,name:now,src:'huanghu',coordinate:'wgs84'})
+ dialog.querySelector('a').href=link.href
+ area.classList.remove('loaded')
+ const frame=document.createElement('iframe')
+ frame.onload=()=>{if(frame.isConnected)area.classList.add('loaded')}
+ frame.title='高德地图 · '+now
+ frame.referrerPolicy='strict-origin-when-cross-origin'
+ frame.allowFullscreen=true
+ frame.src='https://www.amap.com/ssr/embed/view?'+new URLSearchParams({lng,lat,zoom:9,platform:'pc',src:'huanghu'})
+ area.replaceChildren(frame)
+}
+function openToday(){locate(i);dialog.showModal()}
+select.onchange=()=>locate(Number(select.value))
+dialog.querySelector('.x').onclick=()=>dialog.close()
+dialog.addEventListener('close',()=>area.replaceChildren())
+dialog.onkeydown=e=>e.stopPropagation()
+function inject(){
+ const row=document.querySelector('#detail .row')
+ if(!row||row.querySelector('.openGaode'))return
+ const btn=document.createElement('button')
+ btn.className='openGaode'
+ btn.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>'+label
+ btn.onclick=openToday
+ row.append(btn)
+}
+return {init,inject}
+})()
+</script>
 
 <dialog id="cinRoom" aria-label="东坡行记电影放映室">
  <div id="cinBar">
@@ -1111,6 +1184,7 @@ function lazyMapAssets(){
 }
 function setupOnline(){
  setupLoading()
+ currentMap.init()
  lazyMapAssets()
  setupGeography()
  const menu=$('#extras'),more=$('#moreMenu'),tools=$('.tools')
@@ -1665,6 +1739,7 @@ const reader=(()=>{
  }
  function clearHash(){if(location.hash==='#films'||/^#(person|work)\//.test(location.hash))history.replaceState(null,'','#map/'+i)}
  function stationUI(){
+  currentMap.inject()
   $('.tracing')?.remove();$('#detail').append(actions('map',i))
   if(trail<0)return
   const list=refs(trail),at=list.indexOf(i)
