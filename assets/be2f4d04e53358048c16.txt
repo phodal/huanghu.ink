@@ -1,0 +1,9 @@
+东坡集字 Dongpo Ink 0.2 · 集字及当代补写，非苏轼原作整幅。
+宋四家真蹟 冊（次辯才韻詩），國立故宮博物院，台北，CC BY 4.0 @ www.npm.gov.tw
+眉山蘇軾、大記古
+https://commons.wikimedia.org/wiki/File:NPM-故書000236_宋四家真蹟_冊.pdf
+宋蘇軾書前赤壁賦 卷，國立故宮博物院，台北，CC BY 4.0 @ www.npm.gov.tw
+江東去盡千風流人物
+https://commons.wikimedia.org/wiki/File:NPM-故書000068_宋蘇軾書前赤壁賦_卷.pdf
+截取、去底、描摹、归一化及曲线平滑。浪淘坡行四字由本项目按行书笔势补写。
+https://creativecommons.org/licenses/by/4.0/
