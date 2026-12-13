@@ -687,6 +687,54 @@ dialog .close{margin-left:-56px;z-index:3}
  #journey.quiet #jCaption{bottom:8%}
  #jCard{top:22%}#jCard h2{font-size:14vh}
 }
+/* Animation-first navigation, with the longer narrated route still in reach. */
+.online .tools > button#poetry{display:flex;flex-direction:row;align-items:center;gap:7px;padding:0 17px 0 13px;height:42px;border-radius:24px;background:#963b28;color:#fff9eb;font-size:16px;white-space:nowrap}
+.online .tools > button#poetry:hover{background:#77301e}
+.online .tools > button#poetry svg{display:inline;width:22px;height:22px}
+.online .tools #tour{background:none;box-shadow:none;color:#473c2c;margin:0;padding:0}
+.online .tools #tour small{color:#746856;border-color:#cab995}
+.online .tools #tour:hover{color:#963b28}
+dialog.choosingFilm{width:min(94%,1080px);max-width:1080px}
+.choosingFilm .sheet{padding:30px}
+.choosingFilm .eyebrow{font-size:12px;letter-spacing:.17em}
+.choosingFilm #headline{margin:5px 0 20px;font-size:36px}
+.choosingFilm .filmGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.choosingFilm .filmTile{aspect-ratio:auto;height:clamp(156px,26dvh,255px);padding:15px;gap:7px;border-radius:8px}
+.choosingFilm .filmTile:before{background:linear-gradient(#0c201e55,transparent 29%,#09181822 43%,#071617ee)}
+.choosingFilm .filmNumber{position:absolute;left:14px;top:11px;font:italic 21px Georgia,serif}
+.choosingFilm .filmTile b{font-size:min(27px,12cqw);font-weight:400}
+.choosingFilm .filmTile small,.filmLinks{display:flex;align-items:center;justify-content:space-between;width:100%}
+.choosingFilm .filmTile small{font-size:13px;letter-spacing:0}
+.choosingFilm time{font:14px Georgia,serif}
+.filmLinks{margin-top:16px;color:#8d3424;font-size:15px}
+.filmLinks button{min-height:40px}
+@media(max-width:900px){
+ .online .tools > button#poetry{font-size:14px;gap:4px;padding:0 11px;height:39px}
+ .online .tools > button#poetry svg{width:18px;height:18px}
+ .online .tools #tour:has(small),.online .tools #tour{display:flex;flex-direction:column;gap:2px;height:44px;padding:0 4px;font-size:11px;line-height:1.25;justify-content:center}
+ .online .tools #tour small{display:none}
+ .online .tools #tour svg{display:block;width:20px;height:20px}
+}
+@media(max-width:760px){
+ .choosingFilm .sheet{padding:18px 14px 10px}
+ .choosingFilm #headline{font-size:28px;margin:3px 0 12px}
+ .choosingFilm .filmGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .choosingFilm .filmTile{height:clamp(94px,calc(22dvh - 47px),177px);padding:10px;gap:4px}
+ .choosingFilm .filmNumber{font-size:16px;top:8px;left:10px}
+ .choosingFilm .filmTile b{font-size:min(22px,11.9cqw)}
+ .choosingFilm .filmTile small,.choosingFilm time{font-size:11px}
+ .filmLinks{margin-top:5px;font-size:14px}
+}
+@media(max-width:360px){
+ .online .tools > button#poetry{padding:0 9px;font-size:13px}
+ .online .tools > button#poetry svg{display:none}
+ .online .tools #tour{max-width:53px}
+ .online .tools #tour span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ .choosingFilm .filmTile{padding:7px}
+ .choosingFilm .filmTile small{font-size:10px}
+}
+@media(max-width:760px){.choosingFilm .filmTile:not(:last-child) b{font-size:min(22px,13cqw)}}
+@media(max-width:360px){.online .tools > button#poetry{margin-right:4px}}
 #extras{max-height:calc(100dvh - var(--top) - 8px);overflow:auto}
 .readerActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0;font:15px/1.5 system-ui, sans-serif;color:#70422e}
 .readerActions button,.phaseKeys button,.relationToggle{padding:6px 12px;min-height:38px;color:inherit;font:inherit;letter-spacing:.04em;border:1px solid #a47d4d59;border-radius:6px;background:#fffaf066}
@@ -1062,8 +1110,11 @@ function setupOnline(){
  setupGeography()
  const menu=$('#extras'),more=$('#moreMenu'),tools=$('.tools')
  $('.brand small').textContent='苏轼行迹图　1037 — 1101'
- $('#poetry .mobileLabel').textContent='诗画'
- tools.insertBefore($('#poetry'),$('#friends'))
+ const picker=$('#poetry')
+ picker.innerHTML=glyph(true)+'<span>看动画</span>'
+ picker.title='选择八幕 Three.js 诗画动画'
+ picker.setAttribute('aria-label','看动画 · 八幕诗画与诗文朗读')
+ tools.insertBefore(picker,$('#tour'))
  tools.append(more,menu)
  menu.append($('#music'),$('#about'),$('#full'),$('#cinLaunch'))
  $('#full').append('全屏')
@@ -1330,6 +1381,21 @@ function setupGeography(){
  document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>start().catch(()=>{})),{once:true})
 }
 
+// The picker is a poster index. Only the selected work mounts a WebGL scene.
+function animationPicker(){
+ const tiles=films.map((f,v)=>{
+  const title=f.title.split('·')[0]
+  return `<button class="filmTile" onclick="openFilm(${v})" title="${f.title} · ${periods[v][0]}" aria-label="播放第${v+1}幕 ${f.title}，${f.city}，${clock(f.seconds)}">
+   <img alt="" src="${f.thumb}" decoding="async">
+   <span class="filmNumber">${pad(v+1)}</span>${glyph(true)}
+   <b>${title}</b><small>${f.city} · ${f.motif}<time>${clock(f.seconds)}</time></small>
+  </button>`
+ }).join('')
+ return `<div class="eyebrow">THREE.JS　/　诗词动画</div><h3 id="headline">诗画八幕</h3>
+ <div class="filmGrid">${tiles}</div>
+ <div class="filmLinks"><button onclick="show('poems')">诗文朗读 · 十三篇 ›</button><button onclick="dlg.close()">返回地图</button></div>`
+}
+
 // Stable public identifiers refer to the editorial data, never translated DOM strings.
 const reader=(()=>{
  const storage='dongpo.marks.1',key='dongpo.script'
@@ -1340,6 +1406,7 @@ const reader=(()=>{
  function name(type,k){return type==='map'?stops[k][2]+' · '+stops[k][3]:entries(type)[k][0]}
  function station(type,k){return type==='map'?k:type==='work'?works[k][3]:refs(k)[0]??0}
  function route(hash){
+  if(hash==='#films'){choose(i);show('gallery');return true}
   const m=/^#(work|person|map)\/(\d+)$/.exec(hash)
   if(!m||!valid(m[1],+m[2]))return false
   const [,type,id]=m,k=+id
@@ -1380,6 +1447,7 @@ const reader=(()=>{
   return box
  }
  function library(){
+  dlg.classList.remove('choosingFilm')
   pause()
   const panel=$('.sheet')
   panel.innerHTML='<h3 id="headline">我的收藏</h3><p>收藏保存在当前浏览器。'+(marks.length?'':'在行迹、诗文或全程讲稿中点「收藏」。')+'</p>'
@@ -1427,6 +1495,8 @@ const reader=(()=>{
   toStop(j)
  }
  function sheet(type,k){
+  dlg.classList.toggle('choosingFilm',type==='gallery')
+  if(type==='gallery'){history.replaceState(null,'','#films');return}
   if(type==='allPeople')graph()
   if(type!=='person'&&type!=='work')clearHash()
   if(type==='city'){type='map';k=i}
@@ -1443,7 +1513,7 @@ const reader=(()=>{
   if(type!=='map')history.replaceState(null,'','#'+type+'/'+k)
   else clearHash()
  }
- function clearHash(){if(/^#(person|work)\//.test(location.hash))history.replaceState(null,'','#map/'+i)}
+ function clearHash(){if(location.hash==='#films'||/^#(person|work)\//.test(location.hash))history.replaceState(null,'','#map/'+i)}
  function stationUI(){
   $('.tracing')?.remove();$('#detail').append(actions('map',i))
   if(trail<0)return
@@ -2071,7 +2141,7 @@ $('#music').onclick=()=>{if(score.paused)score.play().catch(scoreInfo);else scor
 function bios(ps,all=false){return `<div class="${all?'roster':'bioList'}">${ps.map(k=>btn('person',k,portrait(k)+'<span><b>'+people[k][0]+'</b><small>'+(roles[k])+'</small></span>')).join('')}</div>`}
 function toStop(j){dlg.close();document.body.classList.remove('reading','fold');draw();choose(j)}
 
-const films=[{"work":10,"title":"和子由蚕市·节选","city":"眉山","motif":"春市旧梦","poster":"assets/db2e2ce3fd475730f32c.jpg","url":"scene-1.html","cues":[1.36,4.785,8.384,11.558,15.275,18.773],"thumb":"assets/5495f45951b25b328eda.webp","sound":"assets/86007a7d37803956ead6.mp3"},{"work":0,"title":"和子由渑池怀旧","city":"凤翔","motif":"雪泥鸿爪","poster":"assets/72ecc3d8b53b40b05326.jpg","url":"scene-2.html","cues":[1.36,4.712,8.659,11.736,15.162,18.827,22.586,26.273],"thumb":"assets/58fbdb213ca97cd02004.webp","sound":"assets/613dfdc23bf38b43d78c.mp3"},{"work":3,"title":"水调歌头·明月几时有","city":"密州","motif":"千里共月","poster":"assets/290cd25d5fe471340ab2.jpg","url":"scene-3.html","cues":[1.42,5.53,8.59,12.13,16.09,18.43,21.85,24.56,27.22,31.42,33.2,34.87,37.66,39.83,44.73,46.79,49.82,53.5,55.76],"thumb":"assets/28becfd9a436af284d28.webp","sound":"assets/baba094ead302dfc13ee.mp3"},{"work":5,"title":"念奴娇·赤壁怀古","city":"黄州","motif":"江流千古","poster":"assets/96fb74d62bd06b302b51.jpg","url":"scene-4.html","cues":[1.44,4.14,5.96,9.31,11.12,12.56,15.81,17.79,19.43,22.69,25.28,29.28,32.45,35.19,38.47,40.35,41.47,45.61,47.73,50.95,54.54,57.4],"thumb":"assets/3d5f26997c8e60b3b020.webp","sound":"assets/a1dbff33d76527b5e998.mp3"},{"work":8,"title":"赠刘景文","city":"杭州","motif":"橙黄橘绿","poster":"assets/413e7d8e8b77a20293bd.jpg","url":"scene-5.html","cues":[1.38,4.86,9.57,13.86],"thumb":"assets/cc92aaeba4c8f7659593.webp","sound":"assets/14eab3f19df8dff49081.mp3"},{"work":11,"title":"惠州一绝","city":"惠州","motif":"四时皆春","poster":"assets/ff3242c8f0fe5d4f8991.jpg","url":"scene-6.html","cues":[1.36,5.484,9.453,13.099],"thumb":"assets/3a0c478a22570d19de19.webp","sound":"assets/6a57b95efe30bccf7391.mp3"},{"work":12,"title":"被酒独行·其一","city":"儋州","motif":"竹径归家","poster":"assets/33f9bd237eb805f39d58.jpg","url":"scene-7.html","cues":[1.36,4.975,9.315,13.357],"thumb":"assets/45b3e66dfcd49fd6393b.webp","sound":"assets/37ca8977c652c5c6d634.mp3"},{"work":9,"title":"六月二十日夜渡海","city":"琼州海峡","motif":"云开海阔","poster":"assets/af36193b0c88c7d1b95e.jpg","url":"scene-8.html","cues":[1.36,5.105,9.518,14.004,18.532,22.147,25.836,29.772],"thumb":"assets/f0e5164d05bb3a5c4e7c.webp","sound":"assets/b03b4411ab84213ffb83.mp3"}]
+const films=[{"work":10,"title":"和子由蚕市·节选","city":"眉山","motif":"春市旧梦","poster":"assets/db2e2ce3fd475730f32c.jpg","seconds":25,"url":"scene-1.html","cues":[1.36,4.785,8.384,11.558,15.275,18.773],"thumb":"assets/5495f45951b25b328eda.webp","sound":"assets/86007a7d37803956ead6.mp3"},{"work":0,"title":"和子由渑池怀旧","city":"凤翔","motif":"雪泥鸿爪","poster":"assets/72ecc3d8b53b40b05326.jpg","seconds":32,"url":"scene-2.html","cues":[1.36,4.712,8.659,11.736,15.162,18.827,22.586,26.273],"thumb":"assets/58fbdb213ca97cd02004.webp","sound":"assets/613dfdc23bf38b43d78c.mp3"},{"work":3,"title":"水调歌头·明月几时有","city":"密州","motif":"千里共月","poster":"assets/290cd25d5fe471340ab2.jpg","seconds":62,"url":"scene-3.html","cues":[1.42,5.53,8.59,12.13,16.09,18.43,21.85,24.56,27.22,31.42,33.2,34.87,37.66,39.83,44.73,46.79,49.82,53.5,55.76],"thumb":"assets/28becfd9a436af284d28.webp","sound":"assets/baba094ead302dfc13ee.mp3"},{"work":5,"title":"念奴娇·赤壁怀古","city":"黄州","motif":"江流千古","poster":"assets/96fb74d62bd06b302b51.jpg","seconds":64,"url":"scene-4.html","cues":[1.44,4.14,5.96,9.31,11.12,12.56,15.81,17.79,19.43,22.69,25.28,29.28,32.45,35.19,38.47,40.35,41.47,45.61,47.73,50.95,54.54,57.4],"thumb":"assets/3d5f26997c8e60b3b020.webp","sound":"assets/a1dbff33d76527b5e998.mp3"},{"work":8,"title":"赠刘景文","city":"杭州","motif":"橙黄橘绿","poster":"assets/413e7d8e8b77a20293bd.jpg","seconds":21,"url":"scene-5.html","cues":[1.38,4.86,9.57,13.86],"thumb":"assets/cc92aaeba4c8f7659593.webp","sound":"assets/14eab3f19df8dff49081.mp3"},{"work":11,"title":"惠州一绝","city":"惠州","motif":"四时皆春","poster":"assets/ff3242c8f0fe5d4f8991.jpg","seconds":19,"url":"scene-6.html","cues":[1.36,5.484,9.453,13.099],"thumb":"assets/3a0c478a22570d19de19.webp","sound":"assets/6a57b95efe30bccf7391.mp3"},{"work":12,"title":"被酒独行·其一","city":"儋州","motif":"竹径归家","poster":"assets/33f9bd237eb805f39d58.jpg","seconds":19,"url":"scene-7.html","cues":[1.36,4.975,9.315,13.357],"thumb":"assets/45b3e66dfcd49fd6393b.webp","sound":"assets/37ca8977c652c5c6d634.mp3"},{"work":9,"title":"六月二十日夜渡海","city":"琼州海峡","motif":"云开海阔","poster":"assets/af36193b0c88c7d1b95e.jpg","seconds":37,"url":"scene-8.html","cues":[1.36,5.105,9.518,14.004,18.532,22.147,25.836,29.772],"thumb":"assets/f0e5164d05bb3a5c4e7c.webp","sound":"assets/b03b4411ab84213ffb83.mp3"}]
 const cinema=$('#cinema')
 let filmIndex=0,resumeScore=false
 function openFilm(v){
@@ -2109,6 +2179,7 @@ cinema.onclose=()=>{
  resumeScore=false
 }
 function poemMenu(gallery){
+ if(online&&gallery)return animationPicker()
  const head=`<div class="eyebrow">苏轼 · 诗词文赋</div><h3 id="headline">东坡诗文</h3>
  <div class="poemTabs"><button onclick="show('gallery')" aria-pressed="${gallery}">诗画八幕</button><button onclick="show('poems')" aria-pressed="${!gallery}">诗文朗读 · 十三篇</button></div>`
  if(gallery)return head+'<div class="filmGrid">'+films.map((f,v)=>`<button class="filmTile" onclick="openFilm(${v})" title="${f.motif} · ${f.city}"><img alt="" src="${f.poster}">${glyph(true)}<small>${pad(v+1)}　${periods[v][0]}</small><b>${f.title}</b></button>`).join('')+'</div><p class="small">首幕节选苏轼在凤翔追忆眉山童年的诗。点开任一幕，可按原文逐句跳转。</p>'
