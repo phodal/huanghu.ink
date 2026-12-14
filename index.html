@@ -299,10 +299,9 @@ body:not(.reading) #panel,body.fold #expand{display:none}body.reading #panel{dis
 #jList small{font:13px system-ui, sans-serif;margin-left:auto}
 #jList button[aria-current=true]{background:#a4352414;color:var(--rust);border-radius:4px}
 #jList .jWork{display:flex;width:100%;color:var(--rust);margin-top:4px}
-#jEnd{background:#fbf5e5a6;text-align:center;padding-top:24vh;backdrop-filter:blur(3px)}
-#jEnd h2{font:clamp(56px,8vw,128px) DongpoInk,DongpoTitle,system-ui;margin:12px 0}
-#jEnd p{font-size:clamp(17px,2vw,36px);letter-spacing:.08em}
-#jEnd button{margin:5vh 8px;padding:8px 18px;border:1px solid;border-radius:22px}
+#jEnding{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#journey #jEnd{display:flex;align-items:center;justify-content:center;padding:0;background:#f4ecda}
+#jEnd button{margin:0 8px;padding:8px 18px;border:1px solid;border-radius:22px}
 #jEnd #jAgain{background:var(--rust);color:var(--rice)}
 @media(max-width:850px){
  #jControls{gap:14px;font-size:14px}
@@ -320,7 +319,7 @@ body:not(.reading) #panel,body.fold #expand{display:none}body.reading #panel{dis
  #jCaption{font-size:clamp(16px,4.5vw,21px);bottom:15%;width:89%;min-height:3.5em;line-height:1.65;letter-spacing:.04em}
  #jNext{font-size:13px;bottom:29%;right:5%;padding:6px 10px;background:#fffaf2cc}
  #jControls{gap:10px}#jWide{display:none}#jControls #jPlay svg{width:31px;height:31px}#jControls svg{width:18px;height:18px}#jRate{font-size:13px;appearance:none;text-align:center}#jControls #jVoice{font-size:13px}
- #jTime{font-size:11px}#jEnd p{letter-spacing:0}
+ #jTime{font-size:11px}
 }
 @media(max-width:375px){#jControls{gap:7px}#jTime{font-size:10px}#jControls #jSub{min-width:21px}#jRate{font-size:11px}}
 @media(max-height:550px){
@@ -329,7 +328,7 @@ body:not(.reading) #panel,body.fold #expand{display:none}body.reading #panel{dis
  #jCast{bottom:32%}#jCast .portrait{width:36px}#jCast b{font-size:17px}#jCast small{font-size:11px}
  #jCaption{bottom:21%;font-size:16px;min-height:0}#jNext{bottom:33%}
  #journey{--bottom-space:5px}#jControls button{height:32px}#jSeek{height:24px}
- #jScene .cityscape{top:0;width:78%}#jEnd{padding-top:15vh}
+ #jScene .cityscape{top:0;width:78%}
 }
 @media(prefers-reduced-motion:reduce){#journey *{transition:none!important}}
 .jFallback{position:absolute;left:7%;top:18%;font:clamp(23px,3vw,60px) DongpoInk,DongpoTitle,system-ui;writing-mode:vertical-rl;color:white;text-shadow:0 2px 8px #000}
@@ -479,6 +478,51 @@ body:not(.reading) #panel,body.fold #expand{display:none}body.reading #panel{dis
 @media(max-width:400px){.tools{gap:7px}#tour{padding:0 7px}#tour svg{display:none}.brand h1{font-size:18px}#cinRoom{--margin:11px}#cinRow{gap:7px}#cinFull{display:none}#cinClock{font-size:10px}#cinRoom select{font-size:12px}}
 @media(max-height:500px){#cinBar{height:42px}#cinPanel{padding-block:0 4px}#cinSeek{height:16px}#cinBar strong{font-size:21px}}
 
+/* Keep the shot list beside the film, outside the encoded frame. */
+#cinRoom.reviewing{grid-template-columns:minmax(0,1fr) clamp(290px,26vw,410px)}
+#cinRoom.reviewing :is(#cinBar,#cinPanel){grid-column:1/-1}
+#cinBoard{overflow:auto;position:relative;overscroll-behavior:contain;background:#17282a;text-align:left;color:#f3e7cd;font:15px/1.55 system-ui, sans-serif}
+#cinBoard section{padding:22px 20px 16px;background:#1f3233}
+#cinBoard h3{color:var(--gold);font:32px/1.4 DongpoInk,DongpoTitle,system-ui,serif;letter-spacing:4px;margin:5px 0}
+#cinBoard p{margin:4px 0;font-size:14px}
+#cinBoard small,#cinBoard button span,#cinBoard section div{font:13px/1.6 system-ui;color:#b4c9be;letter-spacing:0}
+#cinBoard section div{display:flex;gap:16px;margin:14px 0}
+#cinBoard section span:before{content:'';display:inline-block;background:var(--pigment);height:13px;width:22px;margin-right:5px;vertical-align:-2px;border:1px solid #fff2}
+#cinRoom #cinBoard button{display:grid;justify-content:stretch;text-align:left;gap:3px;width:100%;white-space:normal;padding:13px 18px;border-left:4px solid var(--pigment);border-bottom:1px solid #fff1}
+#cinBoard b{font:19px/1.4 system-ui, sans-serif;letter-spacing:1px}
+#cinBoard button:is([aria-current],:hover){background:#2a4140}
+#cinBoard button[aria-current] :is(b,small){color:var(--gold)}
+#cinRoom :is(#cinShots,#cinMotifs){padding:0 6px;color:#c1d0c6}
+#cinRoom :is(#cinShots[aria-expanded=true],#cinMotifs[aria-pressed=true]){color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
+#cinRoom :is(#cinShots,#cinMotifs):disabled{opacity:.42;cursor:default}
+@media(max-width:800px){
+ #cinRoom.reviewing{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto}
+ #cinRow{flex-wrap:wrap;row-gap:2px}
+ #cinRoom #cinRow #cinClock{flex:0 0 auto}
+ #cinRoom #cinSubtitle{margin-left:auto}
+ #cinRoom #cinRow #cinLabel{display:none}
+ #cinRoom #cinFull{margin-left:0}
+ #cinBoard section{padding:12px 18px}
+ #cinBoard h3{font-size:26px}
+}
+@media(max-height:510px) and (min-width:600px){
+ #cinRoom.reviewing{grid-template-columns:minmax(0,1fr) 260px;grid-template-rows:auto minmax(0,1fr) auto}
+}
+@media(max-width:510px){
+ #cinRoom:not(:has(#soundStrip)) #cinRow{display:grid;grid-template-columns:auto 1fr auto auto auto;gap:2px 10px}
+ #cinRoom #cinSubtitle{grid-column:1/3;justify-self:start;margin:0}
+ #cinRoom #cinSize{grid-column:3}
+ #cinRoom #cinExport{grid-column:4/-1;justify-self:end}
+ #cinRoom #cinFull{order:0}
+ .online #cinRoom #cinSubtitle{grid-column:auto;justify-self:end}
+ .online #cinRoom #cinFull{display:none}
+}
+#cinBoard details{margin-top:10px;font-size:13px;color:#c5d5ca}
+#cinBoard summary{cursor:pointer;color:var(--gold)}
+#cinBoard .cinAccent{display:block;padding:9px 18px;background:#2a3c3b;border-left:4px solid var(--pigment)}
+#cinBoard .cinAccent small{color:var(--gold)}
+#cinBoard .cinAccent:hover{text-decoration:underline}
+@font-face{font-family:SpringVerse;src:url(assets/5f1412a1716af23005b0.woff2)}
 /* A visitor-first map. Playback and chapter controls stay within thumb reach. */
 :root{--safe:env(safe-area-inset-bottom,0px)}
 [hidden]{display:none!important}
@@ -680,6 +724,7 @@ dialog .close{margin-left:-56px;z-index:3}
 #prologue.landing:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 52% 62%,#fff6dc55,#fff6dc 72%);opacity:var(--mist)}
 #jView:has(.landing) #jCaption{z-index:2}
 .memoryArt{position:absolute;width:min(30vw,48vh);right:17%;top:31%;pointer-events:none}
+#jScene .moonMist{position:absolute;inset:0;background:radial-gradient(ellipse 31% 26% at 73.5% 14.5%,#f9f2df 29%,#f9f2dfb8 53%,transparent 100%);pointer-events:none}
 @media(orientation:portrait){.memoryArt{width:52%;right:22%;top:35%}}
 @media(orientation:landscape) and (max-height:540px){
  #jHead{padding-top:max(6px,env(safe-area-inset-top))}
@@ -846,7 +891,8 @@ body:has(.tracing) #map #lines g{opacity:.12}
   <div id="jNext"></div>
   <div id="jCaption"></div>
   <div id="jPoem"></div>
-  <div id="jEnd" hidden><small>北宋　1037 — 1101</small><h2>东坡行记</h2><p>问汝平生功业，黄州惠州儋州。</p><button id="jAgain">重新看全程</button><button id="jHome">回到地图</button></div>
+  <canvas id="jEnding" hidden aria-label="常州尾声 · 舟已泊，水长流"></canvas>
+  <div id="jEnd" hidden><button id="jAgain">重新看全程</button><button id="jHome">回到地图</button></div>
  </section>
  <div id="jHead">
   <button id="jExit" aria-label="返回行迹地图"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg>地图</button>
@@ -1032,12 +1078,15 @@ return {init,inject,mount,sync}
   <button id="cinStart" aria-label="开始放映"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
   <p id="cinNotice" role="status"></p>
  </div>
+ <aside id="cinBoard" aria-label="逐句分镜" hidden></aside>
  <div id="cinPanel">
   <input type="range" min="0" max="1" value="0" step=".05" id="cinSeek" aria-label="影片播放进度">
   <div id="cinRow">
    <button id="cinPlay" aria-label="播放"></button>
    <time id="cinClock"></time>
    <span id="cinLabel"></span>
+   <button id="cinShots" aria-expanded="false" aria-controls="cinBoard">分镜</button>
+   <button id="cinMotifs" aria-pressed="false" title="随诗句奏响跨幕音乐动机">主题乐</button>
    <button id="cinFull" aria-label="全屏播放" title="全屏播放"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
    <button id="cinSubtitle" title="下载同步字幕">字幕 SRT</button>
 
@@ -1133,7 +1182,7 @@ const works=[
 
 const originalAudio={"assets/0e6a37b3bf7a832b0d0b.mp3":"assets/03ade4a11dcfd39279af.mp3","assets/db2ba2c8d248ccf9fd2c.mp3":"assets/900645ca88d278a2693c.mp3","assets/cdeb4aad676d400c4313.mp3":"assets/4862758be8e9fdfcba24.mp3","assets/26ef929992f0e8ed79f6.mp3":"assets/732e88ad81a7a597ac7b.mp3","assets/c1a4ae6192569b7cf420.mp3":"assets/f7968017a93eb2072da7.mp3","assets/b767fcbadc899d67d442.mp3":"assets/0d68216746d8515745ee.mp3","assets/791a150b38f8af107f27.mp3":"assets/8eaaa7fe527a1e4b442c.mp3","assets/0792bcd953f1dc8eec8f.mp3":"assets/88be775baa88f32a9c0d.mp3","assets/941029d98d848789b456.mp3":"assets/722cee8dcd3279eeeb54.mp3","assets/fa3a96e3c87aacfec7ca.mp3":"assets/687961e256a1888b5490.mp3","assets/4b82c98b07be7e7dff2b.mp3":"assets/2a029e12e2811f015cb4.mp3","assets/bd24b9d25ea9320d34a7.mp3":"assets/c21ceb1f95529da7c50e.mp3","assets/d01a168f5e39d3e1753b.mp3":"assets/f93597e4dea023312f06.mp3","assets/6a5b0dafcf12dc48a82c.mp3":"assets/e034b060a5d6cf2c076d.mp3","assets/d265e70fa6f2d9b7e47c.mp3":"assets/9ffcb6112d210c31631d.mp3","assets/c572e9e6f243e508f3f1.mp3":"assets/13509b2f5cdd8dd2b36a.mp3","assets/4c72a06af596ecb0b270.mp3":"assets/0f93199d2ea8a7b892d6.mp3","assets/1f375a17dfd62f31bd57.mp3":"assets/694d1dc17d2fd0466a18.mp3","assets/76047ab9e9aac6ec7718.mp3":"assets/95422d1ef3223d6b5106.mp3","assets/745c4c54295d370b52d0.mp3":"assets/28454cd830467a4d11dc.mp3","assets/fca3b7e825e61552fa76.mp3":"assets/c74ee54859a7aeca4d36.mp3","assets/2734683293d29ca4dd89.mp3":"assets/8792da0253c082fb6499.mp3","assets/f24ea51427abe404a8b9.mp3":"assets/34145ce74f1c23ed2f10.mp3","assets/c937bda6414e52e3ede1.mp3":"assets/9af4278088f79503e736.mp3","assets/34e00a8c60b8cb61b676.mp3":"assets/7a325f077e5c2bcd98d2.mp3","assets/224bdb60e2495732a460.mp3":"assets/385084f327599199d5a2.mp3","assets/b1678f2011c4e14152dd.mp3":"assets/68b1ce8063b2af10ac37.mp3","assets/065b87e2f23ad7bde704.mp3":"assets/520f77b73d1d1b448028.mp3","assets/6e410f58deea2c1c945c.mp3":"assets/7dec5e3fc0e9fd6ada45.mp3","assets/89a67a90014df98686f1.mp3":"assets/d8ef3ef580dc639ba7d2.mp3","assets/0bc8f0a3b09c3ee2f7a8.mp3":"assets/6eee08ceee14d91a2ba0.mp3","assets/6a477eeccad99869c0e5.mp3":"assets/b39fcd3c77570b612981.mp3","assets/b79a7292211261bf4040.mp3":"assets/c2b401bc3d7734043205.mp3","assets/0dca0daa1620afadda63.mp3":"assets/60d422796e8ec2e72e6d.mp3","assets/d0fa76faeaf298b6a02f.mp3":"assets/ce0e71c98e86852801ec.mp3","assets/6b73141d226d41593769.mp3":"assets/c76b6ca24f01912485d8.mp3","assets/dc1bdd7aa83acc0a86a8.mp3":"assets/c426be6d56314da34cbe.mp3","assets/4824d6a1ceccb1e6eaaa.mp3":"assets/867375d9dfbc7de4f1eb.mp3","assets/9a7890fd98d239052490.mp3":"assets/dc208860063553b93705.mp3","assets/40768c951c2108d85737.mp3":"assets/8dcd7cbdefd2fe0d274d.mp3","assets/3494a9281eb61fa76ded.mp3":"assets/7673f48513cb4cf17712.mp3","assets/cd987679514a4264e5c9.mp3":"assets/02293aead74e6d90027a.mp3","assets/e9ef3e0c90e31583d15e.mp3":"assets/2a513dab6267114b0edd.mp3","assets/5d5fd1e9f949936e89ab.mp3":"assets/c29a1fa390ed30936dbe.mp3","assets/a43b5bede3339e3b4e0e.mp3":"assets/f0fad59e80d98f7ff423.mp3","assets/411bf1523a0887529896.mp3":"assets/3d4f5063871cc04fcce4.mp3","assets/81742a983539fb7ec83b.mp3":"assets/6a9956cd861940d95f7e.mp3","assets/aafab74ec3719f3d2cdf.mp3":"assets/f45e964b1307684f746f.mp3","assets/6529eb344502e5562c7a.mp3":"assets/2195ad68bd1b57971d7c.mp3","assets/ccf5348156ceeba32aa2.mp3":"assets/fea53ce8b1f8b0bc43ca.mp3","assets/d4c8aabf6147bdb32a12.mp3":"assets/f02d2dce04649bee4e81.mp3","assets/906b2503477713e0e420.mp3":"assets/a221961a9d262ef466f8.mp3","assets/00000699cda85b6f1c58.mp3":"assets/5fd1d9a7ce467f90771e.mp3","assets/7dde50b792aaa6391c0c.mp3":"assets/cae7f09d42296e334564.mp3","assets/017b00e3af9c8f8dbfeb.mp3":"assets/6a2c9795639ce52f7863.mp3","assets/dfc2c8f9f4aefe6ac96b.mp3":"assets/2488eeca03463e3d441b.mp3","assets/e3739b7bd82e1b31efdd.mp3":"assets/c2d3288dd534884ea885.mp3","assets/990659c7192ac4f47331.mp3":"assets/a0cbf6ee642461cb4b23.mp3","assets/afa23884db9eed2dd6cc.mp3":"assets/4f70df09a83dfb1cd4df.mp3","assets/ac4ed9c1d339b78ec116.mp3":"assets/f553cb3ae6e7bcac418d.mp3","assets/0fe35e77731390976b95.mp3":"assets/07cd2a2205a31bccb601.mp3","assets/2c8ae8878010ac19b6fe.mp3":"assets/81a336bbe09826616e8c.mp3","assets/b8805a37c6bb3efc36c3.mp3":"assets/bdf8fbd2f7318b17c7bd.mp3","assets/d97609ff3fd5e10dc1a1.mp3":"assets/7200786b5a0c604c4b0e.mp3","assets/b80f49068db88bdaad1b.mp3":"assets/687586aef9ab101c9278.mp3","assets/0616011c8a37508af0e8.mp3":"assets/ab6f6fd8cdc4535bd14e.mp3","assets/ff72bb987e47977032eb.mp3":"assets/168a9f68bcf3125af7ca.mp3","assets/ebc3e94e603ed339a0e1.mp3":"assets/16c7e85b4f7ca7c32cf2.mp3","assets/b447eb0e5c83d07a4633.mp3":"assets/905b20a4a5f492ff0cea.mp3","assets/02ef2f9200063cdd51ff.mp3":"assets/07b01698e6aba2ac4716.mp3","assets/52c8315da625bd25a7b1.mp3":"assets/7d5af8eaf3663d66bb46.mp3","assets/94c6de6fb0a0b8bfacf0.mp3":"assets/20690dc294ecd5630106.mp3"};
 const cityArt={"眉山":{"small":"assets/6096d48d544865eb9789.webp","large":"assets/7f6c0f657adee518f020.webp"},"成都":{"small":"assets/0fdc03793cdda32e05ee.webp","large":"assets/c5d4414c33b85c06f979.webp"},"汴京":{"small":"assets/59656e8d8958db6746a0.webp","large":"assets/4a2154c4c34aefabc2ae.webp"},"凤翔":{"small":"assets/5342127b8ea9af385e14.webp","large":"assets/2563a6dd45755b97c560.webp"},"杭州":{"small":"assets/03915869bc1ca6c8f792.webp","large":"assets/0ab60955c60b958a0a67.webp"},"密州":{"small":"assets/943de04630ebfcf1041b.webp","large":"assets/41c2dd90114a8d2b7904.webp"},"徐州":{"small":"assets/cc91877b8ae90d1f43ff.webp","large":"assets/0d2b0e958f83b7ddf14b.webp"},"湖州":{"small":"assets/070a4590420a189adcd7.webp","large":"assets/ce2d0d58d2bf41aa6b2b.webp"},"黄州":{"small":"assets/58b0d12d318df897186c.webp","large":"assets/8c7eccdc2562547e7c98.webp"},"庐山":{"small":"assets/4aadd994abf48000df0d.webp","large":"assets/42ee21c55b9c00c9eb47.webp"},"金陵":{"small":"assets/8ef529a1f05d2381d034.webp","large":"assets/567d54ab17522dca6cde.webp"},"登州":{"small":"assets/cddd7784af16c9e5479d.webp","large":"assets/3146fa2e564228139726.webp"},"颍州":{"small":"assets/545787c4d97b8030fcee.webp","large":"assets/a2144be283700ceb2cc4.webp"},"扬州":{"small":"assets/b71d080f1b325973b71c.webp","large":"assets/b60025844a5dd1e638a1.webp"},"定州":{"small":"assets/e995300a0cfda8a135dc.webp","large":"assets/a025376e981dae18f70e.webp"},"惠州":{"small":"assets/f45b6858ddaf2f6347b1.webp","large":"assets/e68e61ece44508c00559.webp"},"藤州":{"small":"assets/33641401a6c63d020968.webp","large":"assets/e14e1eb85e36c0ae2c27.webp"},"雷州":{"small":"assets/66ed7278241bd397110a.webp","large":"assets/c25e1f97972e04b939e8.webp"},"儋州":{"small":"assets/f2937290600e1c2b85ed.webp","large":"assets/ac6d717a76b81b225441.webp"},"廉州":{"small":"assets/f6bbfd964aba1085b716.webp","large":"assets/4eef16b53d3370775d8d.webp"},"虔州":{"small":"assets/e4a1fd0344ce7b357b8a.webp","large":"assets/9bc06dcb4a94bdc652aa.webp"},"常州":{"small":"assets/d466dfef5c20812e6335.webp","large":"assets/5f4e95dbf24171078521.webp"}};
-const webEdition={"amapKey": "", "amapProxy": "", "seals": "assets/8f84788ddf2080b71d02.png", "dictionary": "assets/f9d442fb5db7e2675f87.json", "portraits": "assets/c117eac0cc1e2c20ba09.webp", "more": "assets/510e148c61cea2c48623.webp", "verseStyle": "@font-face{font-family:DongpoTitle;src:url(assets/c953baf1fee869d2a1cc.woff2);font-display:swap;unicode-range:U+4E1C,U+4EA4,U+4ED5,U+5165,U+51FA,U+5317,U+5357,U+548C,U+56DB,U+5730,U+5761,U+5802,U+592A,U+5937,U+5B50,U+5BA6,U+5C11,U+5C45,U+5C71,U+5C81,U+5CAD,U+5DDD,U+5DDE,U+5E02,U+5E74,U+5F52,U+65B9,U+6708,U+671D,U+6B66,U+6C5F,U+6CB3,U+6D77,U+6E21,U+6E24,U+6E38,U+7531,U+76C6,U+7709,U+79E6,U+8282,U+8695,U+8700,U+884C,U+8C2A,U+8FD4,U+8FDC,U+9009,U+91CD,U+957F,U+9EC4}\n@font-face{font-family:DongpoTitle;src:url(assets/00a838ce1a8e052fd388.woff2);font-display:swap;unicode-range:U+5DBA,U+6771,U+6B72,U+6B78,U+7BC0,U+8836,U+8B2B,U+904A,U+9060,U+9078,U+9577,U+9EC3}\n@font-face{font-family:DongpoTitle;src:url(assets/5d3576689008e1eb4a86.woff2);font-display:swap;unicode-range:U+4E00,U+4E0A,U+4E0B,U+4E0E,U+4E1A,U+4E2A,U+4E2D,U+4E4B,U+4E50,U+4E59,U+4E86,U+4E8C,U+4E91,U+4EAC,U+4EBA,U+4ECB,U+4ECE,U+4F50,U+4FEE,U+500B,U+510B,U+5149,U+5167,U+5168,U+516B,U+516D,U+5171,U+5173,U+5176,U+5185,U+51E0,U+51E4,U+5206,U+5207,U+5218,U+521D,U+5225,U+522B,U+5230,U+524D,U+5289,U+529F,U+5341,U+5343,U+536F,U+53C2,U+53C3,U+53D6,U+53E4,U+53F6,U+53F8,U+540C,U+540E,U+542C,U+5510,U+554F,U+56DE,U+56FE,U+5716,U+57CE,U+58C1,U+58F0,U+591C,U+5922,U+5934,U+5973,U+5974,U+59CB,U+59DC,U+5A07,U+5B0C,U+5B57,U+5B89,U+5B8B,U+5B9A,U+5BA4,U+5BB6,U+5BB9,U+5BC6,U+5BE5,U+5BFC,U+5C0E,U+5C4F,U+5C55,U+5E38,U+5E55,U+5E73,U+5E7E,U+5E90,U+5EA6,U+5EC9,U+5EEC,U+5F00,U+5F17,U+5F20,U+5F35,U+5F55,U+5F71,U+5F84,U+5F8C,U+5F90,U+5F91,U+5F9E,U+5FC3,U+5FC6,U+5FF5,U+6000,U+600E,U+60E0,U+61B6,U+61F7,U+6210,U+6211,U+6253,U+626C,U+62E9,U+6362,U+63DA,U+63DB,U+64AD,U+64C7,U+6536,U+653E,U+6587,U+65B0,U+65C1,U+65E5,U+65E7,U+65F6,U+660E,U+6620,U+6625,U+662F,U+6642,U+666F,U+6670,U+6674,U+6709,U+672A,U+676D,U+6797,U+6837,U+68A6,U+696D,U+6A02,U+6A23,U+6A58,U+6A59,U+6B27,U+6B4C,U+6B50,U+6B63,U+6B65,U+6BB5,U+6C0F,U+6C34,U+6C5D,U+6C60,U+6C74,U+6CE2,U+6CE5,U+6D35,U+6D41,U+6D88,U+6E05,U+6E11,U+6E56,U+6F2B,U+6FA0,U+722A,U+7247,U+7248,U+7269,U+72EC,U+7368,U+738B,U+751F,U+7535,U+7537,U+753B,U+756B,U+767B,U+767D,U+7684,U+7686,U+76EE,U+770B,U+77F3,U+79CB,U+7A0B,U+7A3F,U+7A7F,U+7AD9,U+7AE0,U+7AF9,U+7B2C,U+7D39,U+7D55,U+7DA0,U+7ECD,U+7EDD,U+7EFF,U+7FD4,U+8072,U+807D,U+80FD,U+8207,U+820A,U+82CF,U+83AB,U+8449,U+85CF,U+85E4,U+8607,U+8654,U+88AB,U+88E1,U+8944,U+897F,U+89C0,U+89C2,U+8A18,U+8A5E,U+8A69,U+8AAA,U+8ABF,U+8B1B,U+8BB0,U+8BB2,U+8BCD,U+8BD7,U+8BF4,U+8C03,U+8CE6,U+8D08,U+8D4B,U+8D60,U+8D64,U+8D76,U+8D95,U+8DE1,U+8EFE,U+8F09,U+8F4D,U+8F7C,U+8F7D,U+8F99,U+8FC7,U+8FC8,U+8FDB,U+8FF9,U+901F,U+9032,U+904E,U+9081,U+90D1,U+90FD,U+912D,U+914D,U+9152,U+91CC,U+91D1,U+9304,U+9589,U+958B,U+958F,U+95CA,U+95DC,U+95ED,U+95EE,U+95F0,U+9614,U+9633,U+9636,U+9648,U+9673,U+9675,U+967D,U+968E,U+96C6,U+96E8,U+96EA,U+96F2,U+96F7,U+96FB,U+982D,U+984C,U+988D,U+9898,U+98A8,U+98CE,U+98F2,U+996E,U+9996,U+99AC,U+9A6C,U+9CF3,U+9D3B,U+9E3F}\n\n.online .brand h1,.verseInk,.signature p,.question p:first-child,.question p:last-child{font-family:DongpoInk,DongpoTitle,Song,serif;font-weight:400;font-synthesis:none}\n#detail h2,#mini strong,.sheet h3,#jIndex h2,#jCard h2,#jEnd h2,#rail button b,#cinBar strong,.terrain,.water,.river{font-family:DongpoTitle,Song,serif;font-synthesis:none;font-weight:400}\n#jCast b,#jList .jBio summary b,.sheet .person h3{font-family:Song,'Songti SC',serif;font-weight:600}\n#detail .stageFilm b{font-family:DongpoInk,DongpoTitle,Song,serif;font-weight:400;font-synthesis:none}\n#cover .seal{background:transparent url(\"assets/8f84788ddf2080b71d02.png\") left top/200% 100% no-repeat;width:1.32em;height:2.35em;box-sizing:border-box;color:transparent;text-shadow:none;box-shadow:none;border:none;border-radius:0;padding:0}\n#jNext,.jPoemTitle,#jList .jNote blockquote+small,.series .poemLink,#journey.poetry #jNow{font-family:DongpoTitle,Song,serif;font-weight:400;font-synthesis:none}\n#journey #jEnd p{font-family:DongpoInk,DongpoBrush,Song,serif;font-synthesis:none}\n@font-face{font-family:DongpoInk;src:url(\"assets/cae17f3a13ebf62964de.woff2\") format(\"woff2\");font-display:swap}\n@font-face{font-family:DongpoBrush;src:url(\"assets/49bb36eb65e195baa64e.woff2\") format(\"woff2\");font-display:swap}\n#cover h1,#cover .tune,#lyrics,#lyrics span,#text button,dialog:has(#text) h2,\n.sheet .verse,.sheet:has(.verse) #headline,.filmTile b,.mediaList button span,\n#journey.poetry #jList .jPassage button,#journey.poetry #jIndex h2,\n#journey .jNote blockquote,#journey .jFallback,#jList .jWork{\n font-family:DongpoInk,DongpoBrush,Song,serif;font-weight:400;font-synthesis:none\n}\n", "geography": "assets/18eef6b663c7ac0f6bf2.js", "paths": "assets/1830bbcc871f5eb0e2c5.json", "shade": "assets/da1010395ecd3520a206.webp", "compactShade": "assets/e287d6051a118b247ad4.webp", "cover": "assets/e3e98c83d40be480f305.webp", "elevation": "assets/b323ba10aa94a1e001f7.webp", "terrain": "assets/dd7be6026dea20d1cdda.js", "heights": "assets/bb1cf3b981fedbac721d.bin", "movie": "assets/1f4efb67882ee0815455.js", "efVerse": "assets/c141c082e1c8d6e0d4ea.mp3", "efQuestion": "assets/af00ba4b479c739ef8e4.mp3", "m": "assets/941029d98d848789b456.mp3", "f": "assets/fa3a96e3c87aacfec7ca.mp3", "river": "assets/ebe0d64a32f755876c63.webp", "poster": "assets/6d489a9aceeac8794dc4.webp"};
+const webEdition={"amapKey": "", "amapProxy": "", "seals": "assets/8f84788ddf2080b71d02.png", "dictionary": "assets/f9d442fb5db7e2675f87.json", "portraits": "assets/c117eac0cc1e2c20ba09.webp", "more": "assets/510e148c61cea2c48623.webp", "verseStyle": "@font-face{font-family:DongpoTitle;src:url(assets/c953baf1fee869d2a1cc.woff2);font-display:swap;unicode-range:U+4E1C,U+4EA4,U+4ED5,U+5165,U+51FA,U+5317,U+5357,U+548C,U+56DB,U+5730,U+5761,U+5802,U+592A,U+5937,U+5B50,U+5BA6,U+5C11,U+5C45,U+5C71,U+5C81,U+5CAD,U+5DDD,U+5DDE,U+5E02,U+5E74,U+5F52,U+65B9,U+6708,U+671D,U+6B66,U+6C5F,U+6CB3,U+6D77,U+6E21,U+6E24,U+6E38,U+7531,U+76C6,U+7709,U+79E6,U+8282,U+8695,U+8700,U+884C,U+8C2A,U+8FD4,U+8FDC,U+9009,U+91CD,U+957F,U+9EC4}\n@font-face{font-family:DongpoTitle;src:url(assets/00a838ce1a8e052fd388.woff2);font-display:swap;unicode-range:U+5DBA,U+6771,U+6B72,U+6B78,U+7BC0,U+8836,U+8B2B,U+904A,U+9060,U+9078,U+9577,U+9EC3}\n@font-face{font-family:DongpoTitle;src:url(assets/5d3576689008e1eb4a86.woff2);font-display:swap;unicode-range:U+4E00,U+4E0A,U+4E0B,U+4E0E,U+4E1A,U+4E2A,U+4E2D,U+4E4B,U+4E50,U+4E59,U+4E86,U+4E8C,U+4E91,U+4EAC,U+4EBA,U+4ECB,U+4ECE,U+4F50,U+4FEE,U+500B,U+510B,U+5149,U+5167,U+5168,U+516B,U+516D,U+5171,U+5173,U+5176,U+5185,U+51E0,U+51E4,U+5206,U+5207,U+5218,U+521D,U+5225,U+522B,U+5230,U+524D,U+5289,U+529F,U+5341,U+5343,U+536F,U+53C2,U+53C3,U+53D6,U+53E4,U+53F6,U+53F8,U+540C,U+540E,U+542C,U+5510,U+554F,U+56DE,U+56FE,U+5716,U+57CE,U+58C1,U+58F0,U+591C,U+5922,U+5934,U+5973,U+5974,U+59CB,U+59DC,U+5A07,U+5B0C,U+5B57,U+5B89,U+5B8B,U+5B9A,U+5BA4,U+5BB6,U+5BB9,U+5BC6,U+5BE5,U+5BFC,U+5C0E,U+5C4F,U+5C55,U+5E38,U+5E55,U+5E73,U+5E7E,U+5E90,U+5EA6,U+5EC9,U+5EEC,U+5F00,U+5F17,U+5F20,U+5F35,U+5F55,U+5F71,U+5F84,U+5F8C,U+5F90,U+5F91,U+5F9E,U+5FC3,U+5FC6,U+5FF5,U+6000,U+600E,U+60E0,U+61B6,U+61F7,U+6210,U+6211,U+6253,U+626C,U+62E9,U+6362,U+63DA,U+63DB,U+64AD,U+64C7,U+6536,U+653E,U+6587,U+65B0,U+65C1,U+65E5,U+65E7,U+65F6,U+660E,U+6620,U+6625,U+662F,U+6642,U+666F,U+6670,U+6674,U+6709,U+672A,U+676D,U+6797,U+6837,U+68A6,U+696D,U+6A02,U+6A23,U+6A58,U+6A59,U+6B27,U+6B4C,U+6B50,U+6B63,U+6B65,U+6BB5,U+6C0F,U+6C34,U+6C5D,U+6C60,U+6C74,U+6CE2,U+6CE5,U+6D35,U+6D41,U+6D88,U+6E05,U+6E11,U+6E56,U+6F2B,U+6FA0,U+722A,U+7247,U+7248,U+7269,U+72EC,U+7368,U+738B,U+751F,U+7535,U+7537,U+753B,U+756B,U+767B,U+767D,U+7684,U+7686,U+76EE,U+770B,U+77F3,U+79CB,U+7A0B,U+7A3F,U+7A7F,U+7AD9,U+7AE0,U+7AF9,U+7B2C,U+7D39,U+7D55,U+7DA0,U+7ECD,U+7EDD,U+7EFF,U+7FD4,U+8072,U+807D,U+80FD,U+8207,U+820A,U+82CF,U+83AB,U+8449,U+85CF,U+85E4,U+8607,U+8654,U+88AB,U+88E1,U+8944,U+897F,U+89C0,U+89C2,U+8A18,U+8A5E,U+8A69,U+8AAA,U+8ABF,U+8B1B,U+8BB0,U+8BB2,U+8BCD,U+8BD7,U+8BF4,U+8C03,U+8CE6,U+8D08,U+8D4B,U+8D60,U+8D64,U+8D76,U+8D95,U+8DE1,U+8EFE,U+8F09,U+8F4D,U+8F7C,U+8F7D,U+8F99,U+8FC7,U+8FC8,U+8FDB,U+8FF9,U+901F,U+9032,U+904E,U+9081,U+90D1,U+90FD,U+912D,U+914D,U+9152,U+91CC,U+91D1,U+9304,U+9589,U+958B,U+958F,U+95CA,U+95DC,U+95ED,U+95EE,U+95F0,U+9614,U+9633,U+9636,U+9648,U+9673,U+9675,U+967D,U+968E,U+96C6,U+96E8,U+96EA,U+96F2,U+96F7,U+96FB,U+982D,U+984C,U+988D,U+9898,U+98A8,U+98CE,U+98F2,U+996E,U+9996,U+99AC,U+9A6C,U+9CF3,U+9D3B,U+9E3F}\n\n.online .brand h1,.verseInk,.signature p,.question p:first-child,.question p:last-child{font-family:DongpoInk,DongpoTitle,Song,serif;font-weight:400;font-synthesis:none}\n#detail h2,#mini strong,.sheet h3,#jIndex h2,#jCard h2,#jEnd h2,#rail button b,#cinBar strong,.terrain,.water,.river{font-family:DongpoTitle,Song,serif;font-synthesis:none;font-weight:400}\n#jCast b,#jList .jBio summary b,.sheet .person h3{font-family:Song,'Songti SC',serif;font-weight:600}\n#detail .stageFilm b{font-family:DongpoInk,DongpoTitle,Song,serif;font-weight:400;font-synthesis:none}\n#cover .seal{background:transparent url(\"assets/8f84788ddf2080b71d02.png\") left top/200% 100% no-repeat;width:1.32em;height:2.35em;box-sizing:border-box;color:transparent;text-shadow:none;box-shadow:none;border:none;border-radius:0;padding:0}\n#jNext,.jPoemTitle,#jList .jNote blockquote+small,.series .poemLink,#journey.poetry #jNow{font-family:DongpoTitle,Song,serif;font-weight:400;font-synthesis:none}\n#journey #jEnd p{font-family:DongpoInk,DongpoBrush,Song,serif;font-synthesis:none}\n@font-face{font-family:DongpoInk;src:url(\"assets/cae17f3a13ebf62964de.woff2\") format(\"woff2\");font-display:swap}\n@font-face{font-family:DongpoBrush;src:url(\"assets/49bb36eb65e195baa64e.woff2\") format(\"woff2\");font-display:swap}\n#cover h1,#cover .tune,#lyrics,#lyrics span,#text button,dialog:has(#text) h2,\n.sheet .verse,.sheet:has(.verse) #headline,.filmTile b,.mediaList button span,\n#journey.poetry #jList .jPassage button,#journey.poetry #jIndex h2,\n#journey .jNote blockquote,#journey .jFallback,#jList .jWork{\n font-family:DongpoInk,DongpoBrush,Song,serif;font-weight:400;font-synthesis:none\n}\n", "geography": "assets/18eef6b663c7ac0f6bf2.js", "paths": "assets/1830bbcc871f5eb0e2c5.json", "shade": "assets/da1010395ecd3520a206.webp", "compactShade": "assets/e287d6051a118b247ad4.webp", "cover": "assets/e3e98c83d40be480f305.webp", "elevation": "assets/b323ba10aa94a1e001f7.webp", "terrain": "assets/dd7be6026dea20d1cdda.js", "heights": "assets/bb1cf3b981fedbac721d.bin", "movie": "assets/21bd56ca4b51bfb748a0.js", "efVerse": "assets/c141c082e1c8d6e0d4ea.mp3", "efQuestion": "assets/af00ba4b479c739ef8e4.mp3", "m": "assets/941029d98d848789b456.mp3", "f": "assets/fa3a96e3c87aacfec7ca.mp3", "river": "assets/ebe0d64a32f755876c63.webp", "poster": "assets/6d489a9aceeac8794dc4.webp"};
 // Only loaded in the static web edition.
 function scenePage(f){
  if(f.page)return Promise.resolve(f.page)
@@ -2045,7 +2094,10 @@ const backgroundAssets=(()=>{
 })()
 
 const source=`<h3 id="headline">地图说明</h3><p class="bodytext"><a href="https://xiaoxue.iis.sinica.edu.tw/chongxi/copyright.htm" target="_blank" rel="noopener">「東坡」「行記」印文 · 崇羲篆體 © 中央研究院 2022 · CC BY-ND 3.0 TW ↗</a><br><a href="assets/be2f4d04e53358048c16.txt" target="_blank" rel="noopener">东坡集字 · 馆藏出处与补字说明 ↗</a><br>台北故宫博物院《宋四家真蹟》《前赤壁賦》图版，CC BY 4.0。浪、淘、坡、行由本项目补写。<br><br>在线优先使用高德地图。离线或加载失败时使用本地地图。本地立体地形采用现代地表覆盖与高程数据，适度夸张山体起伏。点击 2D 可切回纸地图。<br><a href="https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/" target="_blank" rel="noopener">Natural Earth I · 地表覆盖 ↗</a><br><br>八种路线颜色对应底部的八个人生阶段。点选阶段或地图上的路线，可聚焦这一段行迹，按年份点选各站。标为“上站”的地点承接上一阶段，跨阶段的行程归入抵达时的阶段。点“全部行迹”可返回总览。<br><br>连线示意相邻两站的先后，并不还原实际道路。箭头指向下一站，实线标出当前一程。再点同一地名可切换到访年份。拖动平移，滚轮或双指缩放。按左右方向键逐站查看。<br><br>点“跟随东坡”从眉山出发，或在任一站点“从此看”。全程漫游中，点右上角可选章节，点“讲稿”或“原文”逐句跳听，点“地图”回到当前站。各站详情中，“诗画”可单独欣赏本幕代表作。点“诗文”可翻看八幕，播放时可按原文逐句跳转。眉山一幕选用苏轼在凤翔追忆童年所写的《和子由蚕市》末六句。八幕均为 Three.js 写意动画，场景随原诗朗诵展开。<br><br>全程由第三人称旁白讲述苏轼的经历，内容依据年谱改写。地图底部连听旁白时，每站之间停留两秒。点播讲述和诗文时，可在进度条右侧调整语速。生平旁白可选男声或女声，选定后全程沿用。十三篇诗文由同一音色朗读。旁白和朗诵音色由 MiniMax Voice Design 设计，使用 speech-2.8-hd 和 speech-2.8-turbo 合成。诗文页的《前赤壁赋》配有 《念奴娇》实时江景动画。八幕行迹配乐由本机 MiniMax Music 3 生成，使用 PocketAiHub 的 MLX 移植版，另配风声、水声与琴音。行迹配乐默认关闭，点“配乐”可开启。八幕诗画和电影默认只播放人声。<br><br>本图选取苏轼一生的 31 段经历，涉及 22 个地点。以公历年份为纲，文中未注明的古代月日沿用旧历。眉山出生年按公历计为 1037 年。诗文采用通行版本，部分字句有异文，词作略去小序。</p>
+常州尾声以北宋画卷推演内河客舟。船身尺度、舱数、偃桅和配色为创作设定。<br>
 <div class="links">
+<a href="https://fzg.changzhou.gov.cn/html/fzg/2020/NLHQODQE_1231/33647.html" target="_blank" rel="noopener">常州史志 · 苏东坡与常州 ↗</a>
+<a href="https://www.dpm.org.cn/Uploads/File/2018/06/01/u5b10aca349099.pdf#page=6" target="_blank" rel="noopener">故宫博物院 · 余辉《细究王希孟及其〈千里江山图〉》图六 ↗</a>
 <a href="https://zh.wikisource.org/zh-hans/和子由蠶市" target="_blank" rel="noopener">苏轼 · 《和子由蚕市》 ↗</a>
 <a href="https://m.gushiwen.cn/shiwenv_c097c9be570d.aspx" target="_blank" rel="noopener">苏轼 · 《惠州一绝》 ↗</a>
 <a href="https://m.pinshiwen.com/shiji/sushi/20220329333871.html" target="_blank" rel="noopener">苏轼 · 《被酒独行》 ↗</a>
@@ -2057,7 +2109,7 @@ const source=`<h3 id="headline">地图说明</h3><p class="bodytext"><a href="ht
 <a href="https://www.gdwsw.gov.cn/wsbl/content/post_34204.html" target="_blank" rel="noopener">文史广东 · 《东坡先生在雷州》 ↗</a>
 <a href="https://zh.wikisource.org/wiki/作者:蘇軾" target="_blank" rel="noopener">维基文库 · 苏轼诗文选读 ↗</a>
 <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/" target="_blank" rel="noopener">Natural Earth · 现代水系（1:10m） ↗</a>
-<a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/" target="_blank" rel="noopener">Natural Earth · 湖泊与海岸线（1:50m） ↗</a><a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Mapzen Terrain Tiles · NOAA ETOPO1 / USGS GMTED2010 &amp; SRTM ↗</a></div><p class="small">地图以今地近似定位，连线仅表示精选地点的时间顺序。地点插画与人物由 AI 绘制，均为艺术示意。字体使用思源宋体系的 系统字体、东坡集字及东坡风格补写字。</p><details><summary>东坡集字与诗词补字</summary><p>东坡集字含 16 个集字与 4 个补字。其余诗文字形由 Dongpo Brush 使用 Make Me a Hanzi 的开放笔画数据重新运笔生成，并非苏轼亲笔。</p><pre><a href="ARPHICPL.TXT" target="_blank" rel="noopener">文鼎公众授权书 ↗</a></pre></details><details><summary>字体授权 · SIL OFL 1.1</summary><pre><a href="assets/08b10fe74d2c46ebea0a.txt" target="_blank" rel="noopener">查看授权全文 ↗</a></pre></details>`
+<a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/" target="_blank" rel="noopener">Natural Earth · 湖泊与海岸线（1:50m） ↗</a><a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Mapzen Terrain Tiles · NOAA ETOPO1 / USGS GMTED2010 &amp; SRTM ↗</a></div><p class="small">地图以今地近似定位，连线仅表示精选地点的时间顺序。地点插画与人物由 AI 绘制，均为艺术示意。字体使用思源宋体系的 系统字体、东坡集字及东坡风格补写字。</p><details><summary>东坡集字与诗词补字</summary><p>东坡集字含 16 个集字与 4 个补字。其余诗文字形由 Dongpo Brush 使用 Make Me a Hanzi 的开放笔画数据重新运笔生成，并非苏轼亲笔。</p><pre><a href="ARPHICPL.TXT" target="_blank" rel="noopener">文鼎公众授权书 ↗</a></pre></details><details><summary>字体授权 · SIL OFL 1.1</summary><pre><a href="assets/3de2d200037c1310d704.txt" target="_blank" rel="noopener">查看授权全文 ↗</a></pre></details>`
 
 const online=typeof webEdition!=='undefined'
 const $=s=>document.querySelector(s),map=$('#map'),dlg=$('dialog'),mobile=matchMedia('(max-width:900px),(max-height:540px)')
@@ -2624,17 +2676,35 @@ function openingScene(view,clock,reduced){
 }
 
 // Each vignette is driven by the narration clock, including seeks and pauses.
-function stationArt(j){
+function stationArt(city,j,lines){
+ if(j===10){
+  // The moon is already in the painting. Clear the mist at the pause
+  // between “第二年中秋” and “望着明月” in the current recording.
+  const {duration,pauses}=track(sid(j))
+  const start=lines.find(([,text])=>text.includes('第二年中秋'))?.[0]
+  if(start==null)return
+  const at=pauses.find(p=>p*duration>start+.3&&p*duration<start+2)??(start+1.4)/duration
+  city.firstElementChild.insertAdjacentHTML('beforeend',`<span class="moonMist" data-at="${at}" aria-hidden="true"></span>`)
+  return
+ }
  const birds='<path d="M-19 0 Q-7 -7 0 3 Q7 -7 19 0 Q6 -3 0 6 Q-8 -3 -19 0" fill="#203833"/>'
  const motifs={
   0:'<radialGradient id="glow"><stop stop-color="#fffad8"/><stop offset=".3" stop-color="#ffc35e" stop-opacity=".68"/><stop offset="1" stop-color="#ffad39" stop-opacity="0"/></radialGradient><circle cx="-38" cy="49" r="72" fill="url(#glow)"/>',
   2:'<g fill="#98331d" font-size="24" font-family="DongpoTitle"><text x="-48" y="0">苏轼</text><text x="24" y="0">苏辙</text></g>',
-  5:birds,10:'<circle fill="#fffcda" r="42"/><path stroke="#fffbd4" stroke-width="3" d="M-36 66h69m-90 9h108m-78 9h46"/>'
+  5:birds
  }
- if(!motifs[j])return ''
- return '<svg class="memoryArt" viewBox="-140 -120 280 240" aria-hidden="true"><g>'+motifs[j]+'</g>'+(j===5?'<g>'+birds+'</g>':'')+'</svg>'
+ if(!motifs[j])return
+ city.insertAdjacentHTML('beforeend','<svg class="memoryArt" viewBox="-140 -120 280 240" aria-hidden="true"><g>'+motifs[j]+'</g>'+(j===5?'<g>'+birds+'</g>':'')+'</svg>')
 }
 function moveArt(city,j,f){
+ if(j===10){
+  const mist=city.querySelector('.moonMist')
+  if(!mist)return
+  // Let the sky cloud over again before the dissolve to the poem.
+  const u=Math.max(0,Math.min(1,(f-Number(mist.dataset.at))/.085,(.995-f)/.055))
+  mist.style.opacity=1-u*u*(3-2*u)
+  return
+ }
  const art=city.querySelector('.memoryArt')
  if(!art)return
  const t=Math.min(1,Math.max(0,(f-.27)/.6))
@@ -2644,8 +2714,338 @@ function moveArt(city,j,f){
   g.setAttribute('transform','translate('+(-110*t)+' '+(-70*t)+')')
   art.lastElementChild.setAttribute('transform','translate('+(98*t)+' '+(-36*t)+') scale(.8)')
  }else if(j===0)g.querySelector('circle').style.opacity=.66+.09*Math.sin(f*78)
- else g.setAttribute('transform','translate(0 '+(j===10?60-116*t:10-15*t)+')')
+ else g.setAttribute('transform','translate(0 '+(10-15*t)+')')
 }
+
+// One clock for the journey, the movie and frame-by-frame export. Times are
+// relative to the mixes in tools/audio/ending.py. The atlas keeps its full text.
+const changzhou=(()=>{
+ const audio={"m": "assets/fdb864505f7d08b98b5e.mp3", "f": "assets/a8f38228829f36f5fed1.mp3"},shore="assets/c807853f1328d4b6833f.webp"
+ const duration=35
+ const lines=[
+  [.72,'北归途中，苏轼病重，留在了常州。',5.05],
+  [5.6,'公元一千一百零一年，',7.95],
+  [7.95,'他在这里辞世。',10.15],
+  [12,'问汝平生功业，',14.48],
+  [15,'黄州',16.9],[17,'惠州',19.05],[19.18,'儋州。',21.35]
+ ]
+ const smooth=x=>(x=Math.min(1,Math.max(0,x)),x*x*(3-2*x))
+ // A fixed, low-resolution wash field keeps the edge soft at any export
+ // size. Only its coverage changes with time, so seeking cannot reseed it.
+ const transitions=[
+  [14.52,15.32,(x,y)=>Math.abs(y-.69)],              // river first
+  [16.64,17.32,(x,y)=>1-x],                         // cliff to branch
+  [18.62,19.49,(x,y)=>Math.hypot(x-.44,y-.89)],     // below the falling drop
+  [21.64,22.94,(x,y)=>Math.hypot(x-.64,y-.61)]      // hold the window last
+ ]
+ let paper,mask,loading,reflection
+ function washFrame(g,w,h,index,u,draw){
+  if(!paper){
+   paper=document.createElement('canvas').getContext('2d')
+   mask=document.createElement('canvas').getContext('2d')
+   mask.canvas.width=160;mask.canvas.height=120
+  }
+  if(paper.canvas.width!==w||paper.canvas.height!==h){
+   paper.canvas.width=w;paper.canvas.height=h
+  }
+  const field=transitions[index][2],alpha=mask.createImageData(160,120)
+  for(let j=0;j<120;j++)for(let i=0;i<160;i++){
+   const x=i/160,y=j/120
+   const mist=.07*Math.sin(11*x+17*y)+.04*Math.cos(21*x-50*y)+.02*Math.sin(69*x+97*y)
+   const delay=Math.max(0,Math.min(1,field(x,y)+mist))
+   alpha.data[4*(160*j+i)+3]=255*smooth((u-.52*delay)/.48)
+  }
+  mask.putImageData(alpha,0,0)
+  paper.clearRect(0,0,w,h)
+  draw(paper)
+  paper.save()
+  paper.globalCompositeOperation='destination-in'
+  paper.drawImage(mask.canvas,0,0,w,h)
+  paper.restore()
+  g.drawImage(paper.canvas,0,0)
+ }
+ function load(){
+  if(!loading){
+   const urls=[shore,...["assets/de5e3b6088efeccd9716.webp", "assets/88d2fb9a69d545a10833.webp", "assets/7978df1701828d30c0a8.webp"],"assets/c12e38c4a4496ddd54d9.webp"]
+   async function image(url){
+    const im=new Image()
+    im.src=url
+    try{await im.decode();return im}catch{return null}
+   }
+   async function model(){
+    const stage=await import("./assets/6bec356281b32300f410.js").then(m=>m.createVessel()).catch(()=>null)
+    if(stage)return stage
+    // Non-WebGL clients use a projection of this exact mesh, with its peg.
+    const output=await image("assets/997f6123c78a8bab04cc.webp")
+    return output&&{render:()=>({output,...{"bow":195.54725249966685,"x":379.4498604942992,"y":339.6753994186766,"edge":[[340.32968421403797,495.1899287233923],[360.747966861449,495.0633749595971],[381.39436995655535,494.8596370215467],[402.2468355346758,494.5778685505664],[423.2824760033022,494.2177768052485],[444.47799539782454,493.7796089345973],[465.8100946997979,493.26412792940823],[487.25585072081367,492.672579751352],[508.79305999515657,492.0066533400485],[530.4005412647284,491.2684352966044],[552.0583923291912,490.46036104448797],[573.7481991394621,489.58516418783296],[595.4531969258827,488.64582563976364],[617.1583847961406,487.6455238974581],[638.8505965658733,486.58758761480135],[660.5185315790304,485.47545138466626],[682.1527499421617,484.31261540572007],[703.7456369622341,483.1026094848469],[725.2913416797693,481.8489616242443],[746.785694273744,480.55517126740085],[768.2261068301025,479.22468713310127],[789.6114615588801,477.8608894517266],[810.9419900588331,476.46707633200714],[832.2191467004151,475.04645392642885],[853.4454786587302,473.60213002629905],[874.6244946019004,472.1371106992682],[895.7605335450902,470.65429957907827],[916.8586349287083,469.156499425789],[937.9244105789979,467.64641559141194],[958.9639188646569,466.12666104782807],[979.9835410759981,464.59976265860644],[1000.989859823368,463.0681684018772],[1021.9895390779632,461.5342552761449],[1042.9870126253609,459.999575920133],[1063.9777876637595,458.46258200723753],[1084.9549051452204,456.9209180992317],[1105.9110153040708,455.37219227147693],[1126.8382617847801,453.81398543852134],[1147.7281679468717,452.24386132357154],[1168.5715263763577,450.6593772922712],[1189.3582928640792,449.05809626639245],[1210.0774863827173,447.4375999219633],[1230.717096899281,445.79550335783074],[1251.2640031890774,444.1294713933744],[1271.703903157667,442.43723661663233],[1292.021259512396,440.7166192550969],[1312.1992639337564,438.965548879673],[1332.2198231535438,437.18208787688116],[1352.0635705216328,435.36445653501454],[1371.7099067025213,433.5110594870874],[1391.1370730503477,431.62051313853965],[1410.32226093005,429.6916735835839],[1429.2417597480323,427.72366438508607],[1447.8711456991878,425.71590346485436],[1466.1855122094732,423.6681282317437],[1484.159741750172,421.5804179730799],[1501.7688171367395,419.4532124607345],[1518.9881686405104,417.287325687399],[1535.7940513008268,415.0839536615703],[1552.1639448209446,412.84467526042295],[1568.0769664812287,410.57144527450623],[1583.5142857453898,408.26657897967624],[1598.459527818416,405.9327278375866],[1612.899152485534,403.57284624854566],[1626.8227942509325,401.1901496458072]]}})}
+   }
+   loading=Promise.all([model(),...urls.map(image)]).then(
+    ([boat,bank,moon,fruit,home,skiff])=>({boat,bank,moon,fruit,home,skiff}))
+  }
+  return loading
+ }
+ function paint(g,w,h,s,art,subs=true,reduced=false,foot=0){
+  const tall=h>w,t=reduced?0:s,unit=Math.min(w,h)
+  function layer(a,draw,ctx=g){
+   if(a<=0)return
+   ctx.save();ctx.globalAlpha*=Math.min(a,1);draw();ctx.restore()
+  }
+  function fill(color){
+   g.fillStyle=color;g.fillRect(0,0,w,h)
+  }
+  function text(str,x,y,size,face='Song',color='#fff4db',align='center'){
+   g.fillStyle=color;g.textAlign=align;g.textBaseline='middle'
+   g.font=size+'px '+face+', "Songti SC", serif'
+   g.letterSpacing=size*.1+'px'
+   g.fillText(str,x,y,w*.9)
+  }
+  function glint(x,y,r,a,ctx=g){
+   const light=ctx.createRadialGradient(x,y,0,x,y,r)
+   light.addColorStop(0,'#ffdc95');light.addColorStop(1,'#ffac4800')
+   layer(a,()=>{ctx.fillStyle=light;ctx.fillRect(x-r,y-r,r*2,r*2)},ctx)
+  }
+  // A low, overlapping arc with a fine return at the lee end. Each pass
+  // narrows into the next, leaving a sliver of sky above the darker ink.
+  function ripple(x,y,span,rise,phase,ink,threads){
+   g.save()
+   g.translate(x,y)
+   const bend=Math.sin(phase),tip=.28+.07*bend
+   const pen=.84+Math.min(1.36,span/126)
+   for(let i=0;i<threads;i++){
+    const a=ink*(1-i/threads)**.72
+    const w=span*(1-.14*i),h=rise*(1-.09*i)
+    const end=h*(.18+.14*Math.cos(phase+i*.45))
+    g.beginPath()
+    g.moveTo(-w*.18,h*.38)
+    g.bezierCurveTo(w*.14,h*.63,-w*.18,-h*.24,w*tip,-h*.68)
+    g.bezierCurveTo(w*.55,-h*1.08,w*.71,end,w,end)
+    g.bezierCurveTo(w*.68,end+pen,w*.54,-h*1.08+pen,w*tip,-h*.68+pen)
+    g.bezierCurveTo(-w*.18,-h*.24+pen,w*.14,h*.63+pen*.45,-w*.18,h*.38)
+    g.globalAlpha=a
+    g.fillStyle='#102f39';g.fill()
+    g.beginPath()
+    g.moveTo(0,0)
+    g.bezierCurveTo(w*.13,-h*1.46,w*.59,-h*.75,w*.82,end-.76)
+    g.bezierCurveTo(w*.59,-h*.75-pen,w*.13,-h*1.46-pen,0,0)
+    g.globalAlpha=a
+    g.fillStyle='#f4e9c9';g.fill()
+    g.translate(w*(.054+.022*bend),h*.43+pen*.68)
+   }
+   g.restore()
+  }
+  function canal(){
+   // Keep the moored bow 9% in from the left, with room for the approach.
+   const wideWidth=1230,waterline=690
+   const scale=Math.max(w/wideWidth,h/941)
+   const viewWidth=w/scale
+   const wide=smooth((viewWidth-941)/(wideWidth-941))
+   const bowX=549,boatWidth=viewWidth*(.76+.032*wide)
+   const left=.09*w-bowX*scale
+   // Retain the spire at 16:9 and leave water for captions on wider screens.
+   const top=Math.min((h-941*scale)*.6,h*.79-waterline*scale)
+   g.save();g.translate(left,top);g.scale(scale,scale)
+   if(art.bank)g.drawImage(art.bank,0,0,1672,941)
+   // The windows and reflections share the same world coordinates.
+   for(const [x,y,at] of [[642,421,0],[1519,422,0],[734,414,22.6],[915,406,24.4]]){
+    const lit=at?smooth((s-at)/1.35):.34
+    glint(x,y,26,lit*.68)
+    layer(lit,()=>{
+     g.fillStyle='#ffd697'
+     for(let i=-1;i<=1;i++)g.fillRect(x+4*i-1.4,y-8,2.8,16)
+     for(let i=0;i<42;i++){
+      g.globalAlpha=lit*(1-i/42)*(.23+.16*Math.sin(i*37+t*2.4))
+      g.fillRect(x-6+7*Math.sin(i*19+t*1.1),489+3.25*i+Math.sin(i+t),12+7*Math.sin(i*7+t),1.6)
+     }
+    })
+   }
+   const after=t-6.12,approach=reduced?0:Math.max(0,-after/6.12)
+   if(art.boat){
+    // The stone landing is in front of the bow. Its silhouette also
+    // masks the reflection and wake in the painting's coordinates.
+    g.save()
+    g.beginPath()
+    g.moveTo(0,0);g.lineTo(1672,0);g.lineTo(1672,941);g.lineTo(586,941)
+    g.lineTo(586,724);g.lineTo(584,678);g.lineTo(591,673)
+    g.lineTo(591,626);g.quadraticCurveTo(590,618,551,615)
+    g.lineTo(480,611);g.lineTo(0,592);g.closePath();g.clip()
+    // Bow to rudder spans about 550 painting units at the moored angle.
+    const k=boatWidth/550
+    // Ease into the stone at low speed. Only the fender rebounds.
+    const settle=Math.max(0,after)
+    // Reserve space for the rudder even in the fixed-angle fallback.
+    const travel=approach*(.39+.61*approach)*Math.min(100,.115*viewWidth)
+    const rebound=4*(1-Math.exp(-settle*.85)*Math.cos(settle*2.25))
+    const x=bowX+travel+rebound+.8*Math.sin(.78*t)*smooth(settle/2)
+    const y=waterline+k*(1.24*Math.sin(t*1.35)+.54*Math.sin(t*2.13))
+    const pitch=.003*Math.sin(t*1.35-.8)+.008*Math.sin(settle*3.1)*Math.exp(-settle*.92)
+    const boat=art.boat.render(.29+approach*.18,.115)
+    function project(u,v){
+     const dx=(u-boat.bow)/3,dy=(v-440)/3
+     return [x+k*(dx*Math.cos(pitch)-dy*Math.sin(pitch)),y+k*(dx*Math.sin(pitch)+dy*Math.cos(pitch))]
+    }
+    const [waterX,waterY]=project(...boat.edge[0])
+    // Orthographic projection uses 100 px/m. The model's water plane
+    // projects to row 440 at midships. Clip in 3D, then scatter the reflection.
+    const hull=boat.output,px=-boat.bow/3
+    // Assemble strips on whole pixels before scaling and rotating as one
+    // wash. Overlapping translucent rows on the final canvas leave stripes.
+    if(!reflection){
+     reflection=document.createElement('canvas').getContext('2d')
+     reflection.canvas.width=1920
+     reflection.canvas.height=3*(43+140)
+    }
+    reflection.clearRect(0,0,1920,reflection.canvas.height)
+    for(let j=-43;j<140;j++){
+     const phase=j*.23-t*1.35
+     const depth=Math.max(0,j)/140
+     const d=Math.sin(phase)+.38*Math.sin(j*.61+t)+.17*Math.cos(j*1.52-t*2)
+     reflection.globalAlpha=.56*(1-depth)*(.88+.12*Math.cos(phase))
+     reflection.drawImage(hull,0,977-3*j,1920,3,d*(1+depth*40),3*(j+43),1920,3)
+    }
+    g.save();g.translate(x,y);g.scale(k,k);g.rotate(pitch)
+    g.drawImage(reflection.canvas,px,-43,640,183)
+    g.restore()
+    // Stagger the groups like fish scales. The distant bank dissolves
+    // into short single lines, the near water crosses the reflected hull.
+    for(let row=0;row<18;row++){
+     const depth=row/17,cy=498+depth*(146+258*depth)
+     const step=66+depth*115
+     for(let i=0;i*step<1340;i++){
+      const seed=row*37+i*13.7
+      const phase=seed-t*.82
+      const cx=356+step*(i+.47*(row%2)+.21*Math.sin(seed*2))+11*Math.sin(phase*.63)
+      if(cx+step< -left/scale||cx-step>viewWidth-left/scale)continue
+      const strength=(.14+.39*depth)*(.71+.29*Math.sin(phase))
+      ripple(cx,cy+(4+depth*12)*Math.sin(seed)+(1+depth*3)*Math.cos(phase),
+       step*(.78+.22*Math.cos(seed)),1.9+depth*depth*13,phase,strength,1+Math.round(3*depth))
+     }
+    }
+    // The bow pushes a small train of crests along the near side.
+    // At contact the last few fans spread across the boat's reflection.
+    g.save();g.translate(waterX,waterY);g.scale(k,k)
+    for(let i=0;i<4;i++){
+     const age=after-i*.43
+     if(age<=0||age>=5.4)continue
+     const power=smooth(age/.35)*(1-smooth(age/5.4))
+     ripple(-18+age*15,5+age*11,46+age*47,4+age*1.2,age+i,.63*power,3)
+    }
+    g.restore()
+    g.save();g.translate(x,y);g.scale(k,k);g.rotate(pitch)
+    g.globalAlpha=.76
+    g.drawImage(hull,0,0,1920,540,px,-440/3,640,180)
+    g.restore()
+    // Follow the projected near gunwale, with a stronger curl at the bow.
+    const wash=approach+.34*Math.exp(-settle*.72)
+    for(let i=0;i<boat.edge.length-1;i+=6){
+     const [u,v]=project(...boat.edge[i])
+     const phase=i*1.73-t*1.35
+     const push=wash*Math.exp(-i/11)
+     const h=k*(1.8+.6*Math.sin(phase)+push*4)
+     ripple(u,v+h*1.4,k*(39+11*Math.cos(phase)+push*35),h,phase,
+      .32+.11*Math.cos(phase)+push*.48,i<12?3:2)
+    }
+    g.restore()
+   }
+   g.restore()
+   layer(.24*smooth((s-19)/7),()=>fill('#092136'))
+  }
+  function memory(g,im,id){
+   // Artwork coordinates keep the moving details attached in both crops.
+   const progress=reduced?.5:smooth((s-transitions[id][0])/(transitions[id+1][1]-transitions[id][0]))
+   const scale=Math.max(w/1672,h/941)*(1+[.046*(1-progress),.055*progress,.065*(1-progress)][id])
+   const focus=[.443,.529,w/h<.52?.58:.566][id]
+   const left=Math.max(w-1672*scale,Math.min(0,w/2-focus*1672*scale))
+   g.save()
+   g.translate(left,(h-941*scale)*.58);g.scale(scale,scale)
+   g.drawImage(im,0,0,1672,941)
+   if(id===0){
+    // Small broken strokes in the painted moon track.
+    for(let i=0;i<45;i++){
+     const x=690+Math.sin(i*31)*54+5*Math.sin(i+t*2)
+     g.fillStyle='rgba(255,242,204,'+(.26+.2*Math.sin(i*7+t*3))+')'
+     g.fillRect(x,532+i*3.7,16+12*Math.cos(i+t*2),1.6)
+    }
+    if(art.skiff){
+     const size=tall?115:148
+     const x=702-size*.25+(reduced?0:8*(t-16)),y=685+1.6*Math.sin(t*2)
+     g.translate(x,y);g.rotate(.009*Math.sin(t*2))
+     layer(.76,()=>g.drawImage(art.skiff,-size/2,-size*.26,size,size*.3),g)
+     g.scale(1,-.54)
+     layer(.18,()=>g.drawImage(art.skiff,-size/2,-size*.26,size,size*.3),g)
+    }
+   }else if(id===1&&!reduced){
+    const age=Math.max(0,s-18.05),r=6*smooth((s-17)/.95)
+    if(age<.5){
+     g.translate(738,674+r+1450*age*age)
+     g.scale(1,1.2+age)
+     g.beginPath();g.arc(0,0,r,0,Math.PI*2)
+     g.fillStyle='#4a554779';g.fill()
+     g.strokeStyle='#fff9df';g.lineWidth=1.6;g.stroke()
+     g.beginPath();g.arc(-r*.3,-r*.3,r*.32,0,Math.PI*2)
+     g.fillStyle='#fffbea';g.fill()
+    }
+   }else if(id===2){
+    glint(1074,573,99,.28+.06*Math.sin(4*t)+.04*Math.sin(7*t),g)
+   }
+   g.restore()
+  }
+  g.save()
+  fill('#526677')
+  if(art&&s<30){
+   const plates=[art.moon,art.fruit,art.home]
+   const id=s<15||s>=22?-1:s<17?0:s<19.18?1:2
+   const cut=reduced?-1:transitions.findIndex(([a,b])=>s>=a&&s<b)
+   if(cut>=0){
+    const [a,b]=transitions[cut],u=(s-a)/(b-a)
+    // Keep the canal on the main canvas. For the return, dissolve the
+    // outgoing painting in reverse so its small light survives the mist.
+    if(cut===0||cut===3)canal()
+    else if(plates[cut-1])memory(g,plates[cut-1],cut-1)
+    else canal()
+    const page=Math.min(cut,2)
+    if(plates[page])washFrame(g,w,h,cut,cut===3?1-u:u,ctx=>memory(ctx,plates[page],page))
+   }else if(plates[id])memory(g,plates[id],id)
+   else canal()
+   if(s<14.52){
+    const wash=g.createLinearGradient(0,h*.69,0,h)
+    wash.addColorStop(0,'#0c1d2900');wash.addColorStop(1,'#081522aa')
+    layer(smooth((14.52-s)/.44),()=>fill(wash))
+   }
+   g.shadowColor='#071921';g.shadowBlur=unit*.009
+   layer(smooth((s-.32)/.85)*smooth((5.1-s)/.8),()=>{
+    text('建中靖国元年　常州',w*.073,h*.17,unit*(tall?.041:.031),'Song','#fff1d3','left')
+   })
+   const cue=lines.find(([start,,end])=>start<=s&&s<end)
+   if(subs&&cue){
+    const [start,str,end]=cue
+    const opacity=start>=15
+     ?smooth((s-start-.1)/.34)*smooth((end-s)/.4)
+     :smooth((s-start)/.17)*smooth((end-s)/.2)
+    layer(opacity,()=>{
+     if(start>=15&&plates[id]){
+      g.shadowBlur=0
+      const size=unit*(tall?.073:.061)
+      const x=w*(tall?.12:.17),y=h*(tall?(id===2?.435:.165):.23)
+      for(const [i,ch] of [...str.slice(0,2)].entries()){
+       text(ch,x,y+i*size*1.17,size,'DongpoInk,DongpoBrush,Song','#263432')
+      }
+      return
+     }
+     const poem=start>=12
+     text(str,w*.5,Math.min(h*(tall?.874:.898),h-foot-unit*.04),unit*(poem?.06:tall?.045:.039),poem?'DongpoInk,DongpoBrush,Song':'Song')
+    })
+   }
+  }
+  g.shadowBlur=0;g.shadowColor='transparent'
+  layer(Math.max(1-smooth(s/.82),smooth((s-27.65)/2.35)),()=>fill('#f4ecda'))
+  layer(smooth((s-30.36)/1.18)*smooth((34.92-s)/1.08),()=>{
+   text('蘇軾',w/2,h*.468,unit*.081,'DongpoInk,DongpoBrush,Brush,Song','#253c37')
+   text('一〇三七 — 一一〇一',w/2,h*.468+unit*.091,unit*.028,'Song','#655c4c')
+  })
+  g.restore()
+ }
+ return {load,paint,lines,audio,duration}
+})()
 
  // Locate phrase boundaries near actual pauses in each version of the narration.
 function captionSegments(j,role=narrator){
@@ -2700,7 +3100,7 @@ const runJourney=(()=>{
 
  for(const [j,stop] of stops.entries()){
   const v=stop[0]
-  seq.push({j,v,poem:false})
+  seq.push({j,v,poem:false,ending:j===30})
   if(works[films[v].work][3]===j)seq.push({j,v,poem:true})
  }
  const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)}
@@ -2714,11 +3114,14 @@ const runJourney=(()=>{
  const now=()=>seq[step],pos=()=>ready?sound.currentTime:waitingAt
  const duration=()=>now().length
  const fromMap=()=>seq.findIndex(x=>!x.intro&&x.j===i)
+ const ending=el('Ending')
+ let art=null
+ const stationURL=x=>x.ending?changzhou.audio[narrator]:track(sid(x.j)).url
  function timing(){
   total=0
   for(const x of seq){
    x.start=total
-   x.length=x.intro?17.78:x.poem?durations[x.v]:track(sid(x.j)).duration
+   x.length=x.ending?changzhou.duration:x.intro?17.78:x.poem?durations[x.v]:track(sid(x.j)).duration
    x.span=x.length
    total+=x.span
   }
@@ -2845,14 +3248,25 @@ const runJourney=(()=>{
    el('Paper').style.setProperty('--paper',getComputedStyle($('#grain')).backgroundImage)
   }
   if(now().intro)return
+  if(now().ending){
+   subLines=changzhou.lines
+   el('Caption').textContent=''
+   el('Cast').disabled=true
+   changzhou.load().then(images=>{
+    art=images
+    if(journey.open&&now().ending)paint(pos())
+   })
+   return
+  }
   const {v,j}=now(),[stage,year,n,title]=stops[j],k=roleAt[j]
   el('Card').innerHTML=`<small>${year} 年</small><h2>${n}</h2><h3>${title}</h3>`
-  el('Scene').innerHTML=scene(n,!online||audioTier()==='original')+(online&&!motion.matches?stationArt(j):'')
+  el('Scene').innerHTML=scene(n,!online||audioTier()==='original')
   el('Cast').innerHTML=k==null?'':portrait(k)+`<div><b>${people[k][0]}</b><small>${people[k][1]}</small></div>`
   const memory=brothers.find(([stop])=>stop===j)
   el('Next').textContent=seq[step+1]?.poem?(memory?memory[1]+'\n':'诗画 · ')+films[v].title:''
   el('Next').hidden=!seq[step+1]?.poem
   subLines=captionSegments(j);lastLine=-1;lastDraw=-1
+  if(online&&!motion.matches)stationArt(el('Scene'),j,subLines)
   el('Caption').textContent=''
   marks=[...new Set(stops.slice(0,j+1).map(s=>s[2]))]
   ink.innerHTML=`<path stroke="#fbf2dc" stroke-width="6" fill="none" opacity=".85" id="jBaseLine"/><path stroke="#a03721" stroke-width="2.8" stroke-linecap="round" fill="none" id="jTrail"/><g id="jLabels"></g><circle id="jTip" r="5.5" stroke="#fff8e6" stroke-width="2.5" fill="#ac3923"/>`
@@ -2887,6 +3301,14 @@ const runJourney=(()=>{
   el('Labels').innerHTML=labels
  }
  function paint(s){
+  if(now().ending){
+   const ratio=Math.min(devicePixelRatio,2,2160/Math.max(view.clientWidth,view.clientHeight))
+   const w=Math.round(view.clientWidth*ratio),h=Math.round(view.clientHeight*ratio)
+   if(ending.width!==w||ending.height!==h){ending.width=w;ending.height=h}
+   const foot=journey.classList.contains('quiet')?0:el('Foot').offsetHeight*ratio
+   changzhou.paint(ending.getContext('2d'),w,h,s,art,subtitles,motion.matches,foot)
+   return
+  }
   const f=s/duration(),city=el('Scene')
   const j=now().j
   if(opening&&!opening.land(s)){opening.close();opening=null}
@@ -2932,7 +3354,8 @@ const runJourney=(()=>{
    save()
    const upcoming=seq[step+1]
    if(upcoming&&p>(slowLink() ? .36:.56)){
-    queue.warm(upcoming.poem?films[upcoming.v].sound:track(sid(upcoming.j)).url,sound)
+    if(upcoming.ending)changzhou.load()
+    queue.warm(upcoming.poem?films[upcoming.v].sound:stationURL(upcoming),sound)
    }
   }
   if(x.intro){
@@ -2952,7 +3375,7 @@ const runJourney=(()=>{
   }else{
    if(ready&&!complete)paint(pos())
    const next=seq[step+1]
-   const fade=(!next||next.poem||next.v!==x.v)?smooth((duration()-pos())/2.25):1
+   const fade=x.ending?smooth((8-pos())/2.8):(!next||next.poem||next.v!==x.v)?smooth((duration()-pos())/2.25):1
    bed.volume=.215*fade*Math.min(1,bed.currentTime/1.7)
    if(next?.poem&&p>(online ? (slowLink()&&!navigator.connection.saveData ? .32:.61) : .78)&&playing&&(!online||(!navigator.connection?.saveData&&!document.hidden))&&!Q.firstElementChild)prepare(x.v)
   }
@@ -3028,6 +3451,8 @@ const runJourney=(()=>{
      currentTime:{get:()=>voice.currentTime},
      paused:{get:()=>voice.paused}
     })
+    // Crossfade straight into the cup, skipping the poster's second moon.
+    if(online&&v===2)Q.style.backgroundImage=''
     iframe.classList.add('ready')
     attach(voice,id)
     return
@@ -3092,6 +3517,7 @@ const runJourney=(()=>{
   step=clamp(k,0,seq.length-1)
   const {j,v,poem}=now()
   waitingAt=clamp(offset,0,duration()-.04)
+  ending.hidden=!now().ending
   playing=auto;el('End').hidden=true;el('Hint').textContent=''
   const label=poem?films[v].title:stops[j][2]
   el('Now').textContent=(poem?'诗画':'第 '+pad(j+1)+' 站')+'　·　'+label
@@ -3125,7 +3551,7 @@ const runJourney=(()=>{
     el('Map').style.opacity=1
     opening=openingScene(view,pos,motion.matches)
     voice.src=queue.take(webEdition[narrator])
-   }else voice.src=online?queue.take(track(sid(j)).url):track(sid(j)).url
+   }else voice.src=online?queue.take(stationURL(now())):stationURL(now())
    attach(voice,revision)
   }
  }
@@ -3167,7 +3593,7 @@ const runJourney=(()=>{
  el('Again').onclick=()=>load(0)
  el('Voice').onclick=()=>{
   const role=narrator==='m'?'f':'m',x=now(),key=sid(x.j)
-  const offset=x.intro?pos():x.poem?0:matchProgress(track(key),track(key,role),pos())
+  const offset=x.intro||x.ending?pos():x.poem?0:matchProgress(track(key),track(key,role),pos())
   switchVoice(role);timing()
   if(!x.poem&&!complete)load(step,offset,playing)
   else progress()
@@ -3228,11 +3654,11 @@ const runJourney=(()=>{
   dragging=false;timing();journey.showModal()
   if(mark){
    const {step:k,at,role}=mark,x=seq[k]
-   load(k,x.poem||role===narrator?at:matchProgress(track(sid(x.j),role),track(sid(x.j)),at))
+   load(k,x.ending||x.poem||role===narrator?at:matchProgress(track(sid(x.j),role),track(sid(x.j)),at))
   }else if(current)load(fromMap())
   else if(checkpoint){
    const {step:k,at,role}=checkpoint,x=seq[k]
-   const offset=x.poem||role===narrator||!['m','f'].includes(role)?at:matchProgress(track(sid(x.j),role),track(sid(x.j)),at)
+   const offset=x.ending||x.poem||role===narrator||!['m','f'].includes(role)?at:matchProgress(track(sid(x.j),role),track(sid(x.j)),at)
    load(k,offset)
   }else load(0)
   raf=requestAnimationFrame(tick)
